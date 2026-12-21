@@ -345,6 +345,8 @@ function figureHtml(i, base) {
   return `<figure class="inline-fig"><img src="${esc(asset(base, i.src))}" alt="${esc(i.alt || i.caption || '')}" loading="lazy" width="900" height="560">${cap}</figure>`;
 }
 
+const linkify = (s) => s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+
 export function bodyHtml(a, base = '') {
   const raw = String(a.body || '').split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
   const inline = (a.inline || []).filter((i) => i && i.src);
@@ -356,7 +358,7 @@ export function bodyHtml(a, base = '') {
     if (/^##\s+/.test(t)) { html += `<h2>${esc(t.replace(/^##\s+/, ''))}</h2>`; return; }
     if (/^-\s+/.test(t)) {
       const items = t.split('\n').filter((l) => /^-\s+/.test(l)).map((l) => l.replace(/^-\s+/, ''));
-      html += `<ul class="list">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+      html += `<ul class="list">${items.map((x) => `<li>${linkify(esc(x))}</li>`).join('')}</ul>`;
       return;
     }
     if (/^>\s+/.test(t)) {
@@ -366,7 +368,7 @@ export function bodyHtml(a, base = '') {
       return;
     }
     p++;
-    html += `<p${p === 1 ? ' class="drop"' : ''}>${esc(t)}</p>`;
+    html += `<p${p === 1 ? ' class="drop"' : ''}>${linkify(esc(t))}</p>`;
     if (byAfter[p]) html += byAfter[p].map((i) => figureHtml(i, base)).join('');
   });
   Object.keys(byAfter).map(Number).filter((k) => k > p).forEach((k) => { html += byAfter[k].map((i) => figureHtml(i, base)).join(''); });
