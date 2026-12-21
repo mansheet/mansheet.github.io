@@ -125,13 +125,13 @@ function footer(site, base) {
     <div>
       <a class="logo" href="${base}index.html"><img class="logo-plate" src="${base}img/logo-header-light.png" alt="${esc(site.name)} — ${esc(site.tagline || '')}"></a>
       <p>${esc(site.description || '')}</p>
-      <p class="ft-note">${esc(site.name)} منصة تنشر بروفايلات وقصصًا وأخبارًا منقولة بمصادرها.</p>
+      <p class="ft-note">${esc(site.name)} منصة تعيد صياغة مواد من مقالات ووكالات ومصادر رسمية بمصادرها المذكورة، وليست جريدة ولا تدّعي أنها مصدر أصلي.</p>
     </div>
     <div><h5>الأقسام</h5><ul>${col(secs.slice(0, 4))}</ul></div>
     <div><h5>المزيد</h5><ul>${col(secs.slice(4))}<li><a href="${base}breaking.html">جديد</a></li><li><a href="${base}search.html">بحث</a></li></ul></div>
-    <div><h5>الموقع</h5><ul><li><a href="${base}about.html">من نحن</a></li><li><a href="${base}privacy.html">سياسة الخصوصية</a></li><li><a href="${base}index.html">الرئيسية</a></li></ul></div>
+    <div><h5>الموقع</h5><ul><li><a href="${base}about.html">من نحن</a></li><li><a href="${base}policy.html">سياسة النشر والمصادر</a></li><li><a href="${base}privacy.html">سياسة الخصوصية</a></li><li><a href="${base}index.html">الرئيسية</a></li></ul></div>
   </div>
-  <div class="wrap"><div class="copy"><span>© ${arDigits(new Date().getFullYear())} ${esc(site.name)} — كل الحقوق محفوظة</span><a class="credit" dir="ltr" href="https://mohamedgemymedia.github.io/" rel="noopener">MOHAMED GEMY Media</a><span>صُنع بحب في القاهرة</span></div></div>
+  <div class="wrap"><div class="copy"><span>© ${arDigits(new Date().getFullYear())} ${esc(site.name)} — كل الحقوق محفوظة</span><span>صُنع بحب في القاهرة</span></div></div>
 </footer>
 <nav class="bottomnav">
   <a class="${'on'}" href="${base}index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>الرئيسية</a>
@@ -500,19 +500,39 @@ export function renderSearch(site, all) {
 }
 
 export function renderAbout(site) {
-  const body = `<main class="wrap"><div class="pagehead reveal"><h1>من نحن</h1><p>${esc(site.tagline || '')}</p></div>
+  const body = `<main class="wrap"><div class="pagehead reveal"><h1>من نحن</h1><p>منصة عربية تعيد صياغة مواد من مصادرها، وتذكر المصدر مع كل مادة.</p></div>
   <div class="prose">
-    <h2>${esc(site.name)}</h2>
-    <p>${esc(site.description || '')}</p>
-    <h2>إيه اللي بنقدمه</h2>
-    <p>تغطية يومية للأخبار المحلية والعالمية، مع أقسام ثابتة: ${SECTIONS(site).map((s) => esc(s.name)).join('، ')}. كل خبر له صفحة مستقلة بلينك ثابت، وبيتحدث فور نشره.</p>
-    <h2>الإعداد والنشر</h2>
-    <p>المحتوى بيتم إعداده ونشره من لوحة تحكم الموقع، وكل خبر بيظهر في القسم الخاص به، وفي شريط «جديد» لو اتحدد كخبر جديد.</p>
-    <h2>الشفافية</h2>
-    <p>لو لقيت خطأ في أي خبر، تقدر تتواصل معانا من خلال صفحة «اتصل بنا» أو من حسابات الموقع. بنصحح الأخطاء في أسرع وقت وبنوضح التصحيح في نفس الخبر.</p>
-    <p class="about-official">الموقع الرسمي: <a dir="ltr" href="https://mohamedgemymedia.github.io/" rel="noopener">MOHAMED GEMY Media</a></p>
+    <h2>مانشيت إيه؟</h2>
+    <p>مانشيت منصة عربية مستقلة بتجمع مواد من مقالات ووكالات أنباء ومصادر رسمية، وتعيد صياغتها بالعربي وتنشرها في صورة بروفايلات وقصص وأخبار. شغلنا الأساسي هو التجميع وإعادة الصياغة والإسناد، وكل مادة بننشرها بيبقى مصدرها مذكور معاها.</p>
+    <h2>بننشر إيه</h2>
+    <p>المحتوى عندنا تلات أنواع: بروفايلات لشخصيات عامة ومهنية مبنية على معلومات منشورة ومصادرها، وقصص من الفن والثقافة والمجتمع، وأخبار منقولة أو معاد صياغتها من وكالات ومصادر رسمية. كل مادة ليها صفحة مستقلة بلينك ثابت وقسم واضح.</p>
+    <h2>سياسة المصادر</h2>
+    <p>كل مادة على الموقع مصدرها مكتوب في آخرها مع لينكه، وبنذكر اسم الوكالة أو الجهة زي ما هي من غير ما نغيّر كلامها. لما مصدرين يختلفوا في معلومة واحدة، بنذكر الروايتين وننسب كل واحدة لصاحبها بدل ما نختار واحدة من عندنا. ولو ظهر خطأ في مادة، بنصححها ونوضح إنها اتعدلت.</p>
+    <h2>الصور</h2>
+    <p>أغلفة المواد من تصميم المنصة، وبنستخدم صور مرخّصة لما نحتاج صورة حقيقية، مع ذكر مصدرها. مش بنسحب صور من صفحات المصادر من غير إذن.</p>
+    <h2>إحنا مين ومش إحنا مين</h2>
+    <p>مانشيت مش جريدة، ومش بتدّعي إنها المصدر الأصلي لأي خبر أو معلومة. إحنا منصة تجميع وإعادة صياغة ونقل بمصادرها، والمصدر الأصلي دايمًا مذكور ومربوط. التفاصيل الكاملة في <a href="policy.html">سياسة النشر والمصادر</a>.</p>
   </div></main>`;
-  return shell({ site, base: '', title: `من نحن — ${site.name}`, desc: `من نحن — ${site.name}`, canonical: 'about.html', active: 'about', body });
+  return shell({ site, base: '', title: `من نحن — ${site.name}`, desc: `من نحن — ${site.name}: منصة عربية تعيد صياغة مواد من مقالات ووكالات ومصادر رسمية، وتذكر المصدر مع كل مادة.`, canonical: 'about.html', active: 'about', body });
+}
+
+export function renderPolicy(site) {
+  const body = `<main class="wrap"><div class="pagehead reveal"><h1>سياسة النشر والمصادر</h1><p>إزاي بنجيب المادة، وإزاي بننسبها، وإزاي بنصححها.</p></div>
+  <div class="prose">
+    <h2>طبيعة المنصة</h2>
+    <p>${esc(site.name)} منصة عربية مستقلة بتعيد صياغة وتدوير مواد من مقالات ووكالات أنباء ومصادر رسمية، وبتنشرها بالعربي في صورة بروفايلات وقصص وأخبار. المنصة مش جريدة، ومش بتدّعي إنها المصدر الأصلي لأي خبر أو معلومة، ومش بتقدّم تغطية ميدانية من عندها.</p>
+    <h2>المصادر والإسناد</h2>
+    <p>كل مادة منشورة بيبقى مصدرها مذكور في آخرها مع لينكه، وبنذكر اسم الوكالة أو الجهة زي ما هي. بنعتمد على المصادر الرسمية والوكالات في الأخبار، وبننسب كل معلومة لصاحبها بدل ما نسيبها من غير مصدر. ولو مصدرين اختلفوا في نفس المعلومة، بنذكر الروايتين ونوضح مين قال إيه.</p>
+    <h2>إعادة الصياغة</h2>
+    <p>بنعيد صياغة المادة بأسلوبنا وباللغة العربية، مع الحفاظ على المعنى والأرقام والاقتباسات كما وردت في المصدر. بنكتب المعلومة بصيغتنا، ومش بننقل نص المقال كما هو، وبنحيل لللينك الأصلي في آخر المادة.</p>
+    <h2>التصحيح</h2>
+    <p>لو ظهر خطأ في مادة، بنصححها في أسرع وقت، وبنوضح إن المادة اتعدلت، وبنشيل أي رقم أو معلومة مش موجودة في المصدر. التصحيح بيتم في نفس الصفحة عشان يفضل مرتبط بالمادة الأصلية.</p>
+    <h2>الصور</h2>
+    <p>أغلفة المواد من تصميم المنصة، وبنستخدم صور مرخّصة لما نحتاج صورة حقيقية، مع ذكر مصدرها. مش بنسحب صور من صفحات المصادر من غير إذن، وبنستخدم أغلفة من تصميمنا في الموضوعات الحساسة زي الوفيات والحوادث.</p>
+    <h2>حقوق الملكية والتواصل</h2>
+    <p>لو صاحب حق لقى مادة على المنصة وبيعتبر إن فيها تجاوز، بيكفي إنه يبلّغ، وبنراجع المادة ونشيلها أو نعدلها لو لزم الأمر. المحتوى المنشور ملك أصحابه، والمنصة بتعرضه بصياغة ونسبة ومصدر.</p>
+  </div></main>`;
+  return shell({ site, base: '', title: `سياسة النشر والمصادر — ${site.name}`, desc: `سياسة النشر والمصادر في ${site.name}: مصادر مذكورة، إعادة صياغة، تصحيح، وصور مرخّصة.`, canonical: 'policy.html', active: 'about', body });
 }
 
 export function renderPrivacy(site) {
@@ -525,9 +545,9 @@ export function renderPrivacy(site) {
     <h2>خدمات خارجية</h2>
     <p>الصور والخطوط محفوظة مع الموقع نفسه، ومفيش تتبع إعلاني. لو اتضافت إعلانات مستقبلًا، هيتحدّث هذا البند قبل تشغيلها.</p>
     <h2>روابط لمواقع تانية</h2>
-    <p>بعض الأخبار ممكن تحتوي روابط لمواقع خارجية، وسياسة الخصوصية بتاعة المواقع دي هي اللي بتنطبق عليها.</p>
-    <h2>التواصل</h2>
-    <p>لأي استفسار بخصوص الخصوصية، تواصل معانا من صفحة «من نحن» أو من حسابات الموقع.</p>
+    <p>بعض المواد ممكن تحتوي روابط لمواقع خارجية، وسياسة الخصوصية بتاعة المواقع دي هي اللي بتنطبق عليها.</p>
+    <h2>المحتوى والتصحيح</h2>
+    <p>إحنا منصة تعيد صياغة مواد من مصادرها وتذكرها مع كل مادة، ومش جريدة ومش بنقدّم نفسنا كمصدر أصلي. تفاصيل المصادر والتصحيح والصورة في <a href="policy.html">سياسة النشر والمصادر</a>.</p>
   </div></main>`;
   return shell({ site, base: '', title: `سياسة الخصوصية — ${site.name}`, desc: `سياسة الخصوصية — ${site.name}`, canonical: 'privacy.html', active: 'privacy', body });
 }
@@ -616,6 +636,7 @@ export function renderSitemap(site, all) {
     ...SECTIONS(site).map((s) => url(`sections/${s.slug}.html`, (articles.find((a) => a.section === s.slug) || {}).date || newest, '0.8')),
     ...articles.map((a) => url(articleUrl(a), a.updated || a.date, '0.8', 'weekly')),
     url('about.html', newest, '0.3', 'monthly'),
+    url('policy.html', newest, '0.3', 'monthly'),
     url('privacy.html', newest, '0.2', 'monthly'),
   ].join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows}\n</urlset>\n`;
@@ -643,6 +664,7 @@ export function buildAll(site, all) {
   add('breaking.html', renderBreaking(site, articles));
   add('search.html', renderSearch(site, articles));
   add('about.html', renderAbout(site));
+  add('policy.html', renderPolicy(site));
   add('privacy.html', renderPrivacy(site));
   add('404.html', render404(site));
   SECTIONS(site).forEach((s) => add(`sections/${s.slug}.html`, renderSection(site, articles, s)));
