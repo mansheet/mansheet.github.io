@@ -99,7 +99,7 @@ function header(site, base, active) {
     <div class="tb-left"><a class="tb-link" href="${base}about.html">من نحن</a><a class="tb-link" href="${base}search.html">بحث</a><a class="tb-link" href="${base}privacy.html">سياسة الخصوصية</a></div>
   </div></div>
   <header class="header" id="hdr"><div class="wrap">
-    <a class="logo" href="${base}index.html"><span class="logo-mark">${esc(site.logoLetter || site.name.slice(0, 1))}</span><span class="logo-text"><b>${esc(site.name)}</b><span>${esc(site.tagline || '')}</span></span></a>
+    <a class="logo" href="${base}index.html"><img class="logo-plate" src="${base}img/logo-header.png" alt="${esc(site.name)} — ${esc(site.tagline || '')}" width="200" height="52"></a>
     <nav class="nav"><a href="${base}index.html"${active === 'home' ? ' class="active"' : ''}>الرئيسية</a>${nav}</nav>
     <div class="hdr-actions">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
@@ -123,7 +123,7 @@ function footer(site, base) {
   const col = (arr) => arr.map((s) => `<li><a href="${base}sections/${s.slug}.html">${esc(s.name)}</a></li>`).join('');
   return `<footer class="footer"><div class="wrap">
     <div>
-      <a class="logo" href="${base}index.html"><span class="logo-mark">${esc(site.logoLetter || site.name.slice(0, 1))}</span><span class="logo-text"><b>${esc(site.name)}</b><span>${esc(site.tagline || '')}</span></span></a>
+      <a class="logo" href="${base}index.html"><img class="logo-plate" src="${base}img/logo-header.png" alt="${esc(site.name)} — ${esc(site.tagline || '')}" width="200" height="52"></a>
       <p>${esc(site.description || '')}</p>
     </div>
     <div><h5>الأقسام</h5><ul>${col(secs.slice(0, 4))}</ul></div>
@@ -165,7 +165,8 @@ ${noIndex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(img)}">
-<link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${base}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="${base}img/favicon-32.png">
 <link rel="apple-touch-icon" href="${base}img/logo-180.png">
 <link rel="preload" href="${base}assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/css/site.css">

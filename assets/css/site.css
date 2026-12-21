@@ -476,3 +476,12 @@ button{font-family:inherit}
   .reveal{opacity:1;transform:none}
   .ticker-track{animation:none!important}
 }
+
+/* ===== شعار مانشيت ===== */
+.logo-plate{display:block;height:52px;width:auto;max-width:100%}
+.footer .logo-plate{height:60px}
+.header.stuck .logo-plate{height:44px}
+@media (max-width:720px){
+.logo-plate{height:42px}
+.footer .logo-plate{height:52px}
+}
