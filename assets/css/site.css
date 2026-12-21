@@ -252,6 +252,8 @@ button{font-family:inherit}
 .footer ul a{color:#98a4ba;transition:color .2s}
 .footer ul a:hover{color:#fff}
 .footer .copy{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:12px;color:#7d8aa3}
+.footer .copy .credit{color:#aab7cd;font-weight:800;letter-spacing:.02em;text-decoration:none;transition:color .2s}
+.footer .copy .credit:hover{color:#fff}
 
 /* reveal animation */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
