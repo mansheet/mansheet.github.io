@@ -130,7 +130,7 @@ function footer(site, base) {
     <div><h5>المزيد</h5><ul>${col(secs.slice(4))}<li><a href="${base}breaking.html">عاجل</a></li><li><a href="${base}search.html">بحث</a></li></ul></div>
     <div><h5>الموقع</h5><ul><li><a href="${base}about.html">من نحن</a></li><li><a href="${base}privacy.html">سياسة الخصوصية</a></li><li><a href="${base}index.html">الرئيسية</a></li></ul></div>
   </div>
-  <div class="wrap"><div class="copy"><span>© ${arDigits(new Date().getFullYear())} ${esc(site.name)} — كل الحقوق محفوظة</span><a class="credit" dir="ltr" href="https://mohamedgemymedia.github.io/" target="_blank" rel="noopener">MOHAMED GEMY Media</a><span>صُنع بحب في القاهرة</span></div></div>
+  <div class="wrap"><div class="copy"><span>© ${arDigits(new Date().getFullYear())} ${esc(site.name)} — كل الحقوق محفوظة</span><a class="credit" dir="ltr" href="https://mohamedgemymedia.github.io/" rel="noopener">MOHAMED GEMY Media</a><span>صُنع بحب في القاهرة</span></div></div>
 </footer>
 <nav class="bottomnav">
   <a class="${'on'}" href="${base}index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>الرئيسية</a>
@@ -496,6 +496,7 @@ export function renderAbout(site) {
     <p>المحتوى يُنشر ويُحدَّث من لوحة تحكم المحرر، وكل خبر بيظهر في القسم الخاص به وفي شريط العاجل لو اتحدد كخبر عاجل.</p>
     <h2>الشفافية</h2>
     <p>لو لقيت خطأ في أي خبر، تقدر تتواصل معانا من خلال صفحة «اتصل بنا» أو من حسابات الموقع. بنصحح الأخطاء في أسرع وقت وبنوضح التصحيح في نفس الخبر.</p>
+    <p class="about-official">الموقع الرسمي: <a dir="ltr" href="https://mohamedgemymedia.github.io/" rel="noopener">MOHAMED GEMY Media</a></p>
   </div></main>`;
   return shell({ site, base: '', title: `من نحن — ${site.name}`, desc: `من نحن — ${site.name}`, canonical: 'about.html', active: 'about', body });
 }
