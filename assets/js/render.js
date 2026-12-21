@@ -316,12 +316,20 @@ export function renderHome(site, all) {
   const body = `${ticker(site, articles, '')}<main class="wrap">${heroHtml}${blocks}${join}</main>`;
 
   const jsonld = {
-    '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: abs(site, 'index.html'),
-    inLanguage: 'ar', potentialAction: { '@type': 'SearchAction', target: abs(site, 'search.html') + '?q={search_term_string}', 'query-input': 'required name=search_term_string' },
+    '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: abs(site, ''),
+    alternateName: site.tagline || '', description: site.description || '',
+    inLanguage: 'ar-EG', publisher: { '@id': abs(site, '') + '#organization' },
+    potentialAction: { '@type': 'SearchAction', target: abs(site, 'search.html') + '?q={search_term_string}', 'query-input': 'required name=search_term_string' },
+  };
+  const orgLd = {
+    '@context': 'https://schema.org', '@type': 'Organization', '@id': abs(site, '') + '#organization',
+    name: site.name, alternateName: 'Mansheet', url: abs(site, ''), description: site.description || '',
+    logo: { '@type': 'ImageObject', url: abs(site, 'img/logo-512.png'), width: 512, height: 512 },
+    image: abs(site, 'img/og-cover.png'),
   };
   return shell({
     site, base: '', title: `${site.name} — ${site.tagline || 'أخبار في لحظة'}`,
-    desc: site.description || '', canonical: '', active: 'home', body, jsonld,
+    desc: site.description || '', canonical: '', active: 'home', body, jsonld, jsonldExtra: orgLd,
   });
 }
 
@@ -398,10 +406,10 @@ export function renderArticle(site, all, a) {
     '@context': 'https://schema.org', '@type': 'NewsArticle',
     headline: a.title, description: a.description || '', image: [(a.hero && a.hero.src ? abs(site, a.hero.src) : abs(site, 'img/logo-512.png'))],
     datePublished: a.date, dateModified: a.updated || a.date,
-    author: { '@type': 'Person', name: a.author || site.author || site.name },
-    publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: abs(site, 'img/logo-512.png'), width: 512, height: 512 } },
+    author: { '@type': 'Organization', name: site.name, url: abs(site, '') },
+    publisher: { '@type': 'Organization', '@id': abs(site, '') + '#organization', name: site.name, url: abs(site, ''), logo: { '@type': 'ImageObject', url: abs(site, 'img/logo-512.png'), width: 512, height: 512 } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': abs(site, url) },
-    articleSection: section.name, inLanguage: 'ar', isAccessibleForFree: true,
+    articleSection: section.name, inLanguage: 'ar-EG', isAccessibleForFree: true,
     ...(a.tags && a.tags.length ? { keywords: a.tags.join(',') } : {}),
     ...(a.person ? { about: { '@type': 'Person', '@id': abs(site, url) + '#person', name: a.person.name } } : {}),
   };
