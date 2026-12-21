@@ -141,7 +141,7 @@ function footer(site, base) {
 }
 
 function shell({ site, base = '', title, desc, canonical, active, body, jsonld, jsonldExtra, ogType = 'website', ogImage, noIndex }) {
-  const full = canonical ? abs(site, canonical) : abs(site, 'index.html');
+  const full = abs(site, canonical || '');
   const img = ogImage ? abs(site, ogImage) : abs(site, 'img/logo-512.png');
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -151,6 +151,7 @@ function shell({ site, base = '', title, desc, canonical, active, body, jsonld, 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(full)}">
+<link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${esc(abs(site, 'feed.xml'))}">
 ${noIndex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <meta name="theme-color" content="#0d1424">
 <meta property="og:site_name" content="${esc(site.name)}">
@@ -251,7 +252,7 @@ export function renderHome(site, all) {
         <div class="thumb" style="height:120px;background:var(--grad-soft)"></div>
         <div class="card-body"><h3>${esc(s.name)}</h3><p>${esc(s.description || '')}</p></div></a>`).join('')}</div></section>
     </main>`;
-    return shell({ site, base: '', title: `${site.name} — ${site.tagline || ''}`, desc: site.description || '', canonical: 'index.html', active: 'home', body });
+    return shell({ site, base: '', title: `${site.name} — ${site.tagline || ''}`, desc: site.description || '', canonical: '', active: 'home', body });
   }
   const featured = articles.find((a) => a.featured) || articles[0];
   const used = new Set([featured]);
@@ -318,7 +319,7 @@ export function renderHome(site, all) {
   };
   return shell({
     site, base: '', title: `${site.name} — ${site.tagline || 'أخبار في لحظة'}`,
-    desc: site.description || '', canonical: 'index.html', active: 'home', body, jsonld,
+    desc: site.description || '', canonical: '', active: 'home', body, jsonld,
   });
 }
 
@@ -518,13 +519,80 @@ export function render404(site) {
   return shell({ site, base: '', title: `الصفحة مش موجودة — ${site.name}`, desc: 'الصفحة غير موجودة', canonical: '404.html', active: '', body, noIndex: true });
 }
 
+/* ---------- RSS 2.0 (feed.xml) ---------- */
+const CAIRO = 'Africa/Cairo';
+const EN_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const EN_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+function cairoParts(dateStr) {
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return null;
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: CAIRO, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, weekday: 'short',
+  });
+  const p = {};
+  fmt.formatToParts(d).forEach((x) => { if (x.type !== 'literal') p[x.type] = x.value; });
+  const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  const offsetMin = Math.round((asUtc - d.getTime()) / 60000);
+  return { p, offsetMin, stamp: d.getTime() };
+}
+
+export function rfc822(dateStr) {
+  const c = cairoParts(dateStr);
+  if (!c) return '';
+  const { p, offsetMin } = c;
+  const sign = offsetMin < 0 ? '-' : '+';
+  const abs = Math.abs(offsetMin);
+  const off = `${sign}${String(Math.floor(abs / 60)).padStart(2, '0')}${String(abs % 60).padStart(2, '0')}`;
+  const dayName = EN_DAYS[new Date(Date.UTC(+p.year, +p.month - 1, +p.day)).getUTCDay()];
+  const monthName = EN_MONTHS[+p.month - 1];
+  return `${dayName}, ${String(+p.day).padStart(2, '0')} ${monthName} ${p.year} ${String(+p.hour % 24).padStart(2, '0')}:${p.minute}:${p.second} ${off}`;
+}
+
+export function renderFeedXml(site, all) {
+  const list = norm(all)
+    .filter((a) => a.published !== false && a.date)
+    .slice()
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+    .slice(0, 20);
+  const home = abs(site, '');
+  const self = abs(site, 'feed.xml');
+  const items = list.map((a) => {
+    const link = abs(site, articleUrl(a));
+    const desc = a.description || a.lead || '';
+    return `    <item>
+      <title>${esc(a.title)}</title>
+      <link>${esc(link)}</link>
+      <guid isPermaLink="true">${esc(link)}</guid>
+      <description>${esc(desc)}</description>
+      <pubDate>${rfc822(a.date)}</pubDate>
+    </item>`;
+  }).join('\n');
+  const newest = list[0] ? list[0].date : new Date().toISOString();
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${esc(site.name)}</title>
+    <link>${esc(home)}</link>
+    <atom:link href="${esc(self)}" rel="self" type="application/rss+xml" />
+    <description>${esc(site.description || '')}</description>
+    <language>ar-eg</language>
+    <lastBuildDate>${rfc822(newest)}</lastBuildDate>
+    <generator>mansheet</generator>
+${items}
+  </channel>
+</rss>
+`;
+}
+
 export function renderSitemap(site, all) {
   const articles = norm(all);
   const url = (p, lastmod, pri = '0.7', freq = 'daily') =>
     `  <url><loc>${esc(abs(site, p))}</loc>${lastmod ? `<lastmod>${String(lastmod).slice(0, 10)}</lastmod>` : ''}<changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
   const newest = articles[0] ? articles[0].date : new Date().toISOString().slice(0, 10);
   const rows = [
-    url('index.html', newest, '1.0', 'hourly'),
+    url('', newest, '1.0', 'hourly'),
     url('breaking.html', newest, '0.9', 'hourly'),
     ...SECTIONS(site).map((s) => url(`sections/${s.slug}.html`, (articles.find((a) => a.section === s.slug) || {}).date || newest, '0.8')),
     ...articles.map((a) => url(articleUrl(a), a.updated || a.date, '0.8', 'weekly')),
@@ -560,6 +628,7 @@ export function buildAll(site, all) {
   add('404.html', render404(site));
   SECTIONS(site).forEach((s) => add(`sections/${s.slug}.html`, renderSection(site, articles, s)));
   articles.forEach((a) => add(`articles/${a.slug}.html`, renderArticle(site, articles, a)));
+  add('feed.xml', renderFeedXml(site, articles));
   add('sitemap.xml', renderSitemap(site, articles));
   add('robots.txt', renderRobots(site));
   add('data/feed.json', JSON.stringify(clientData(site, articles), null, 1));
