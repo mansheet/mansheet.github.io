@@ -12,7 +12,7 @@ let cfg = null, site = null, articles = [], baseline = null, current = null, her
 
 /* ---------- data ---------- */
 const DEF_SITE = {
-  name: 'مانشيت', tagline: 'أخبار في لحظة', description: '', baseUrl: '', logoLetter: 'م', author: 'محرر مانشيت',
+  name: 'مانشيت', tagline: 'أخبار في لحظة', description: '', baseUrl: '', logoLetter: 'م', author: 'إعداد مانشيت',
   subscribeUrl: '', sections: [{ slug: 'egypt', name: 'أخبار مصر' }],
 };
 
@@ -124,7 +124,7 @@ function renderList() {
     row.innerHTML = `<img src="../${esc((a.hero || {}).src || '')}" alt="" loading="lazy">
       <div class="t"><h4>${esc(a.title)}</h4>
       <div class="m"><span class="pill">${esc(sectionLabel(a.section))}</span>
-      ${a.breaking ? '<span class="pill red">عاجل</span>' : ''}${a.featured ? '<span class="pill">مميز</span>' : ''}
+      ${a.breaking ? '<span class="pill red">جديد</span>' : ''}${a.featured ? '<span class="pill">مميز</span>' : ''}
       ${a.published === false ? '<span class="pill gray">مسودة</span>' : ''}
       <span>${esc(fmtDateTime(a.date))}</span><span>· ${(a.inline || []).length} صورة داخل النص</span></div></div>
       <div class="acts"><button class="btn ghost sm" data-edit>تعديل</button><button class="btn danger sm" data-del>حذف</button></div>`;
@@ -203,7 +203,7 @@ function resetEditor() {
   $('#edTitle').textContent = 'خبر جديد';
   $('#edHint').textContent = 'املأ البيانات وبعدها اضغط نشر.';
   $('#fTitle').value = ''; $('#fDesc').value = ''; $('#fBody').value = '';
-  $('#fAuthor').value = site.author || 'محرر مانشيت';
+  $('#fAuthor').value = site.author || 'إعداد مانشيت';
   $('#fDate').value = nowLocal();
   $('#fSlug').value = ''; delete $('#fSlug').dataset.touched; $('#slugPreview').textContent = '';
   $('#fHeroCap').value = ''; $('#fHero').value = '';
@@ -341,7 +341,7 @@ function readForm() {
     section: $('#fSection').value,
     date: $('#fDate').value ? localIso($('#fDate').value) : localIso(nowLocal()),
     updated: new Date().toISOString(),
-    author: $('#fAuthor').value.trim() || site.author || 'محرر مانشيت',
+    author: $('#fAuthor').value.trim() || site.author || 'إعداد مانشيت',
     hero: { src: (current && current.hero && current.hero.src) || '', caption: $('#fHeroCap').value.trim() },
     body: $('#fBody').value.replace(/\r/g, '').trim(),
     inline: inlineState.map((i) => ({ src: i.src || '', caption: i.caption || '', after: Number(i.after) || 0 })),
