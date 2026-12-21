@@ -103,6 +103,7 @@ async function start() {
   }
   await loadData();
   fillSections();
+  fillLogSections();
   renderList();
   resetEditor();
 }
@@ -131,7 +132,64 @@ function renderList() {
     row.querySelector('[data-del]').addEventListener('click', () => removeArticle(a));
     box.appendChild(row);
   });
+  renderLog();
 }
+
+/* ---------- السجل ---------- */
+function renderLog() {
+  const rows = $('#logRows');
+  if (!rows) return;
+  const q = ($('#logSearch') ? $('#logSearch').value : '').trim().toLowerCase();
+  const sec = $('#logSection') ? $('#logSection').value : '';
+  const list = articles
+    .filter((a) => (!sec || a.section === sec) && (!q || String(a.title || '').toLowerCase().includes(q)))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const base = ((cfg && cfg.baseUrl) || (site && site.baseUrl) || '').replace(/\/?$/, '/');
+  $('#logCount').textContent = list.length + ' خبر';
+  rows.innerHTML = list.map((a) => {
+    const pub = a.published !== false;
+    const live = pub && base ? `${base}articles/${a.slug}.html` : '';
+    const prev = live
+      ? `<a class="btn ghost sm" href="${esc(live)}" target="_blank" rel="noopener">معاينة</a>`
+      : `<button class="btn ghost sm" disabled title="الخبر لسه مسودة — مفيش صفحة منشورة">معاينة</button>`;
+    return `<tr data-id="${esc(a.id)}">
+      <td class="when" data-l="التاريخ">${esc(fmtDateTime(a.date))}</td>
+      <td class="ttl" data-l="العنوان">${esc(a.title)}</td>
+      <td data-l="القسم"><span class="pill">${esc(sectionLabel(a.section))}</span></td>
+      <td data-l="الحالة">${pub ? '<span class="pill green">منشور</span>' : '<span class="pill gray">مسودة</span>'}</td>
+      <td class="when" data-l="آخر تحديث">${esc(fmtDateTime(a.updated || a.date))}</td>
+      <td class="acts" data-l="إجراءات">
+        <div class="rowacts">${prev}<button class="btn ghost sm" data-edit>تعديل</button><button class="btn danger sm" data-del>حذف</button></div>
+      </td>
+    </tr>`;
+  }).join('');
+  rows.querySelectorAll('tr[data-id]').forEach((tr) => {
+    const a = articles.find((x) => x.id === tr.dataset.id);
+    if (!a) return;
+    tr.querySelector('[data-edit]').addEventListener('click', () => { showTab('editor'); openArticle(a); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    tr.querySelector('[data-del]').addEventListener('click', () => removeArticle(a));
+  });
+  $('#logEmpty').classList.toggle('hidden', list.length > 0);
+  const table = $('.logtable');
+  if (table) table.classList.toggle('hidden', list.length === 0);
+}
+
+function fillLogSections() {
+  const sel = $('#logSection');
+  if (!sel || sel.dataset.done) return;
+  (site.sections || []).forEach((s) => sel.appendChild(new Option(s.name, s.slug)));
+  sel.dataset.done = '1';
+}
+
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
+  $('#editorView').classList.toggle('hidden', name !== 'editor');
+  $('#logView').classList.toggle('hidden', name !== 'log');
+  if (name === 'log') { fillLogSections(); renderLog(); }
+}
+
+document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+['#logSection', '#logSearch'].forEach((sel) => { const n = $(sel); if (n) n.addEventListener('input', renderLog); if (n) n.addEventListener('change', renderLog); });
 
 /* ---------- editor ---------- */
 function fillSections() {

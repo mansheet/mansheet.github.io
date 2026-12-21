@@ -19,7 +19,8 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
 header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:14px;height:66px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;white-space:nowrap}
+#app{padding-bottom:84px}
 .mark{width:38px;height:38px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 8px 20px rgba(99,102,241,.32)}
 .spacer{flex:1}
 .btn{border:0;border-radius:12px;padding:11px 18px;font-weight:800;font-size:13.5px;background:var(--grad);color:#fff;box-shadow:0 10px 22px rgba(99,102,241,.28);transition:transform .2s,opacity .2s}
@@ -76,7 +77,40 @@ textarea{line-height:1.9;resize:vertical}
 .preview .hcaption{font-size:11.5px;color:var(--muted);margin-top:6px}
 .steps{font-size:12px;color:var(--muted);margin-top:8px}
 .steps code{background:#f1f3f8;padding:1px 5px;border-radius:5px;font-size:11px}
+.tabs{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:var(--shadow-sm);margin-top:16px}
+.tab{border:0;background:transparent;padding:10px 18px;border-radius:10px;font-weight:800;font-size:13.5px;color:#5b6678}
+.tab.on{background:var(--grad);color:#fff;box-shadow:0 8px 18px rgba(99,102,241,.24)}
+.logfilters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.tablewrap{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.logtable{width:100%;border-collapse:collapse;font-size:13px}
+.logtable th{background:#f7f8fc;text-align:right;font-size:11.5px;color:#6b7789;font-weight:800;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.logtable td{padding:11px 12px;border-bottom:1px solid #f1f3f8;vertical-align:middle}
+.logtable tr:last-child td{border-bottom:0}
+.logtable td.ttl{font-weight:700;line-height:1.55;max-width:520px}
+.logtable td.when{white-space:nowrap;color:#5b6678;font-size:12px}
+.logtable a.plink{color:var(--blue);font-weight:800;font-size:12px;white-space:nowrap}
+.logtable td.acts{white-space:nowrap}
+.logtable .rowacts{display:flex;gap:6px;flex-wrap:nowrap}
+.logtable .btn.sm{padding:7px 11px;font-size:12px;white-space:nowrap}
+.logtable .btn[disabled]{opacity:.45;cursor:not-allowed}
+@media(max-width:720px){
+  .logfilters{grid-template-columns:1fr}
+  .tablewrap{border:0;overflow:visible}
+  .logtable thead{display:none}
+  .logtable,.logtable tbody,.logtable tr,.logtable td{display:block;width:100%}
+  .logtable tr{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:11px 13px;background:#fff}
+  .logtable td{border:0;padding:3px 0;display:flex;gap:8px;align-items:baseline;max-width:none}
+  .logtable td::before{content:attr(data-l);font-size:11px;color:var(--muted);font-weight:800;min-width:76px;flex-shrink:0}
+  .logtable td.ttl{font-size:14.5px;margin-bottom:4px}
+  .logtable td.ttl::before{display:none}
+  .logtable td.acts::before{display:none}
+  .logtable td.acts{margin-top:8px}
+  .logtable .rowacts{width:100%}
+  .logtable .rowacts .btn{flex:1;text-align:center}
+  .tabs{position:sticky;top:66px;z-index:25}
+}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}.row,.row3{grid-template-columns:1fr}}
+@media(max-width:520px){.brand{font-size:16px;gap:8px}.mark{width:32px;height:32px;border-radius:10px;font-size:15px}.tab{padding:9px 14px;font-size:13px}}
 </style>
 <link rel="alternate" type="application/rss+xml" title="مانشيت" href="https://mansheet.github.io/feed.xml">
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -115,6 +149,11 @@ textarea{line-height:1.9;resize:vertical}
 </div>
 
 <div class="wrap hidden" id="app" style="margin-top:18px">
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="editor" role="tab">المحرر</button>
+    <button class="tab" data-tab="log" role="tab">السجل</button>
+  </div>
+  <div id="editorView">
   <div class="grid2">
     <div>
       <div class="card" style="display:flex;align-items:center;gap:10px">
@@ -193,6 +232,29 @@ textarea{line-height:1.9;resize:vertical}
         </div>
         <div class="preview" id="previewBody"></div>
       </div>
+    </div>
+  </div>
+  </div><!-- /editorView -->
+
+  <div id="logView" class="hidden">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px">
+        <h2 class="sec" style="margin:0">السجل</h2>
+        <span class="pill gray" id="logCount">0</span>
+        <span class="spacer"></span>
+      </div>
+      <p class="hint">كل حاجة اتنشرت على الموقع، الأحدث فوق. الجدول بيتقرأ من بيانات الموقع نفسها — مفيش إدخال يدوي.</p>
+      <div class="logfilters">
+        <div><label class="f">القسم</label><select id="logSection"><option value="">كل الأقسام</option></select></div>
+        <div><label class="f">بحث بالعنوان</label><input type="text" id="logSearch" placeholder="اكتب جزء من العنوان"></div>
+      </div>
+      <div class="tablewrap">
+        <table class="logtable">
+          <thead><tr><th>التاريخ والوقت</th><th>العنوان</th><th>القسم</th><th>الحالة</th><th>آخر تحديث</th><th>إجراءات</th></tr></thead>
+          <tbody id="logRows"></tbody>
+        </table>
+      </div>
+      <div id="logEmpty" class="empty hidden">مفيش نتائج مطابقة.</div>
     </div>
   </div>
 </div>
