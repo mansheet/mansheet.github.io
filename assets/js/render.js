@@ -81,7 +81,7 @@ function ticker(site, articles, base) {
   const one = list.map((a) => `<a class="ticker-item" href="${base}${articleUrl(a)}"><i></i>${esc(a.title)}</a>`).join('');
   const dur = Math.max(30, list.length * 7);
   return `<div class="ticker"><div class="wrap"><div class="ticker-inner">
-  <a class="ticker-label" href="${base}breaking.html" style="color:#fff"><span class="pulse"></span> عاجل</a>
+  <a class="ticker-label" href="${base}breaking.html" style="color:#fff"><span class="pulse"></span> جديد</a>
   <div class="ticker-mask"><div class="ticker-track" style="--tick-dur:${dur}s">${one}${one}</div></div>
   <div class="ticker-time">آخر تحديث ${fmtTime(list[0].date)}</div>
 </div></div></div>`;
@@ -114,7 +114,7 @@ function header(site, base, active) {
     </div>
     <h4>الأقسام</h4>${drawer}
     <h4>الموقع</h4>
-    <a href="${base}index.html">الرئيسية</a><a href="${base}breaking.html">عاجل</a><a href="${base}search.html">بحث</a><a href="${base}about.html">من نحن</a>
+    <a href="${base}index.html">الرئيسية</a><a href="${base}breaking.html">جديد</a><a href="${base}search.html">بحث</a><a href="${base}about.html">من نحن</a>
   </div></div>`;
 }
 
@@ -125,9 +125,10 @@ function footer(site, base) {
     <div>
       <a class="logo" href="${base}index.html"><img class="logo-plate" src="${base}img/logo-header-light.png" alt="${esc(site.name)} — ${esc(site.tagline || '')}"></a>
       <p>${esc(site.description || '')}</p>
+      <p class="ft-note">${esc(site.name)} منصة تنشر بروفايلات وقصصًا وأخبارًا منقولة بمصادرها.</p>
     </div>
     <div><h5>الأقسام</h5><ul>${col(secs.slice(0, 4))}</ul></div>
-    <div><h5>المزيد</h5><ul>${col(secs.slice(4))}<li><a href="${base}breaking.html">عاجل</a></li><li><a href="${base}search.html">بحث</a></li></ul></div>
+    <div><h5>المزيد</h5><ul>${col(secs.slice(4))}<li><a href="${base}breaking.html">جديد</a></li><li><a href="${base}search.html">بحث</a></li></ul></div>
     <div><h5>الموقع</h5><ul><li><a href="${base}about.html">من نحن</a></li><li><a href="${base}privacy.html">سياسة الخصوصية</a></li><li><a href="${base}index.html">الرئيسية</a></li></ul></div>
   </div>
   <div class="wrap"><div class="copy"><span>© ${arDigits(new Date().getFullYear())} ${esc(site.name)} — كل الحقوق محفوظة</span><a class="credit" dir="ltr" href="https://mohamedgemymedia.github.io/" rel="noopener">MOHAMED GEMY Media</a><span>صُنع بحب في القاهرة</span></div></div>
@@ -136,7 +137,7 @@ function footer(site, base) {
   <a class="${'on'}" href="${base}index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>الرئيسية</a>
   <a href="${base}sections/${(SECTIONS(site)[0] || {}).slug || 'egypt'}.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الأقسام</a>
   <a href="${base}search.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>بحث</a>
-  <a href="${base}breaking.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 8l6-5 6 5"/></svg>عاجل</a>
+  <a href="${base}breaking.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 8l6-5 6 5"/></svg>جديد</a>
 </nav>`;
 }
 
@@ -186,7 +187,7 @@ ${footer(site, base)}
 
 /* ---------------- cards ---------------- */
 function metaRow(a, extra = '') {
-  return `<div class="meta">${a.breaking ? '<span class="live">عاجل</span><span class="sep"></span>' : ''}<time datetime="${esc(a.date)}" data-rel="${esc(a.date)}">${relText(a.date)}</time>${extra}</div>`;
+  return `<div class="meta">${a.breaking ? '<span class="live">جديد</span><span class="sep"></span>' : ''}<time datetime="${esc(a.date)}" data-rel="${esc(a.date)}">${relText(a.date)}</time>${extra}</div>`;
 }
 
 function card(a, base, { cls = '', d = '', hero = false, showDesc = true } = {}) {
@@ -277,7 +278,7 @@ export function renderHome(site, all) {
   const B = take(5);
   if (B.length >= 5) {
     const tall = B[0], rows = B.slice(1);
-    blocks += `<section class="sec">${secHead(label(B, 'مختارات المحرر'), href(B))}
+    blocks += `<section class="sec">${secHead(label(B, 'مختارات مانشيت'), href(B))}
       <div class="band">
         <div class="list-card reveal">${rows.map((a) => rowItem(a, '')).join('')}</div>
         <a class="card tall-card reveal d1" href="${articleUrl(tall)}">
@@ -285,7 +286,7 @@ export function renderHome(site, all) {
           <div class="card-body"><h3>${esc(tall.title)}</h3><p>${esc(tall.description || '')}</p><div class="meta"><time datetime="${esc(tall.date)}" data-rel="${esc(tall.date)}">${relText(tall.date)}</time><span class="sep"></span><span>${readingTime(tall)}</span></div></div>
         </a>
       </div></section>`;
-  } else if (B.length >= 2) blocks += gridBlock(B, 'مختارات المحرر');
+  } else if (B.length >= 2) blocks += gridBlock(B, 'مختارات مانشيت');
 
   const C = take(4);
   if (C.length >= 2) {
@@ -305,7 +306,7 @@ export function renderHome(site, all) {
   if (E.length >= 2) blocks += gridBlock(E, 'المزيد من الأخبار');
 
   const join = site.subscribeUrl
-    ? `<div class="joinband reveal"><div><h3>كن أول من يعرف الخبر</h3><p>نشرة يومية على تليجرام: أهم الأخبار وملخص عاجل مرة واحدة في اليوم.</p></div><a class="btn" href="${esc(site.subscribeUrl)}" target="_blank" rel="noopener">تابعنا الآن</a></div>`
+    ? `<div class="joinband reveal"><div><h3>كن أول من يعرف الخبر</h3><p>نشرة يومية على تليجرام: أهم الأخبار وملخص سريع مرة واحدة في اليوم.</p></div><a class="btn" href="${esc(site.subscribeUrl)}" target="_blank" rel="noopener">تابعنا الآن</a></div>`
     : `<div class="joinband reveal"><div><h3>تابع أخبار ${esc(site.name)} أول بأول</h3><p>كل الأقسام في مكان واحد: ${SECTIONS(site).map((s) => esc(s.name)).join('، ')}.</p></div><a class="btn" href="breaking.html">كل الأخبار</a></div>`;
 
   const heroHtml = `<section class="hero">
@@ -458,7 +459,7 @@ export function renderArticle(site, all, a) {
           ${side.map((x) => `<a class="side-item" href="${x.slug}.html"><img src="${esc(asset('../', thumb((x.hero || {}).src)))}" alt="${esc(x.title)}" loading="lazy" decoding="async" width="160" height="120"><div><h6>${esc(x.title)}</h6><span>${esc(x.sectionName)}</span></div></a>`).join('')}
         </div></div>
         ${(a.tags || []).length ? `<div class="side-card"><h5>الأكثر تداولًا</h5><div class="trend">${(a.tags || []).map((t) => `<a href="../search.html?q=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</div></div>` : ''}
-        <div class="side-card follow"><h5>تابع ${esc(site.name)}</h5><p>كن أول من يعرف الخبر: نشرة يومية وملخص عاجل.</p><a class="btn" href="../index.html">كل الأخبار</a></div>
+        <div class="side-card follow"><h5>تابع ${esc(site.name)}</h5><p>كن أول من يعرف الخبر: نشرة يومية وملخص سريع.</p><a class="btn" href="../index.html">كل الأخبار</a></div>
       </aside>
     </div>
     ${rel.length ? `<section class="sec"><div class="sec-head"><h2 class="sec-title">اقرأ أيضًا</h2><a class="sec-more" href="../sections/${section.slug}.html">المزيد</a></div><div class="${rel.length >= 3 ? 'grid3' : rel.length === 2 ? 'grid2' : 'grid1'}">${rel.map((x, i) => card(x, '../', { d: i ? `d${i}` : '' })).join('')}</div></section>` : ''}
@@ -476,14 +477,14 @@ export function renderBreaking(site, all) {
   const articles = norm(all);
   const list = articles.filter((a) => a.breaking);
   const body = `${ticker(site, articles, '')}<main class="wrap">
-  <div class="pagehead reveal"><h1>عاجل</h1><p>آخر الأخبار العاجلة لحظة بلحظة من ${esc(site.name)}.</p>
-  <div class="chips"><a class="chip on" href="breaking.html">كل العاجل (${fmtNum(list.length)})</a>${SECTIONS(site).map((s) => `<a class="chip" href="sections/${s.slug}.html">${esc(s.name)}</a>`).join('')}</div></div>
+  <div class="pagehead reveal"><h1>جديد</h1><p>آخر الأخبار لحظة بلحظة من ${esc(site.name)}.</p>
+  <div class="chips"><a class="chip on" href="breaking.html">كل الجديد (${fmtNum(list.length)})</a>${SECTIONS(site).map((s) => `<a class="chip" href="sections/${s.slug}.html">${esc(s.name)}</a>`).join('')}</div></div>
   <div class="timeline">${list.map((a) => `<a class="tl-item reveal" href="${articleUrl(a)}">
     <img src="${esc(thumb((a.hero || {}).src))}" alt="${esc(a.title)}" loading="lazy" decoding="async" width="300" height="200">
     <div class="tl-txt"><span class="tl-time">${esc(sectionOf(site, a.section).name)} · <time datetime="${esc(a.date)}" data-rel="${esc(a.date)}">${relText(a.date)}</time></span>
-    <h3>${esc(a.title)}</h3><p style="font-size:13px;color:var(--muted)">${esc(a.description || '')}</p></div></a>`).join('') || '<div class="empty"><b>مفيش أخبار عاجلة دلوقتي</b><span>أول ما ينزل خبر عاجل هيظهر هنا فورًا.</span></div>'}</div>
+    <h3>${esc(a.title)}</h3><p style="font-size:13px;color:var(--muted)">${esc(a.description || '')}</p></div></a>`).join('') || '<div class="empty"><b>مفيش أخبار جديدة دلوقتي</b><span>أول ما ينزل خبر جديد هيظهر هنا فورًا.</span></div>'}</div>
   </main>`;
-  return shell({ site, base: '', title: `عاجل — ${site.name}`, desc: `آخر الأخبار العاجلة من ${site.name}`, canonical: 'breaking.html', active: 'breaking', body });
+  return shell({ site, base: '', title: `جديد — ${site.name}`, desc: `آخر الأخبار من ${site.name}`, canonical: 'breaking.html', active: 'breaking', body });
 }
 
 export function renderSearch(site, all) {
@@ -505,8 +506,8 @@ export function renderAbout(site) {
     <p>${esc(site.description || '')}</p>
     <h2>إيه اللي بنقدمه</h2>
     <p>تغطية يومية للأخبار المحلية والعالمية، مع أقسام ثابتة: ${SECTIONS(site).map((s) => esc(s.name)).join('، ')}. كل خبر له صفحة مستقلة بلينك ثابت، وبيتحدث فور نشره.</p>
-    <h2>المحرر</h2>
-    <p>المحتوى يُنشر ويُحدَّث من لوحة تحكم المحرر، وكل خبر بيظهر في القسم الخاص به وفي شريط العاجل لو اتحدد كخبر عاجل.</p>
+    <h2>الإعداد والنشر</h2>
+    <p>المحتوى بيتم إعداده ونشره من لوحة تحكم الموقع، وكل خبر بيظهر في القسم الخاص به، وفي شريط «جديد» لو اتحدد كخبر جديد.</p>
     <h2>الشفافية</h2>
     <p>لو لقيت خطأ في أي خبر، تقدر تتواصل معانا من خلال صفحة «اتصل بنا» أو من حسابات الموقع. بنصحح الأخطاء في أسرع وقت وبنوضح التصحيح في نفس الخبر.</p>
     <p class="about-official">الموقع الرسمي: <a dir="ltr" href="https://mohamedgemymedia.github.io/" rel="noopener">MOHAMED GEMY Media</a></p>
@@ -520,7 +521,7 @@ export function renderPrivacy(site) {
     <h2>البيانات اللي بنجمعها</h2>
     <p>الموقع ثابت (static) ومش بيسجّل بيانات الزوار على سيرفر. مفيش حسابات للزوار، ومفيش ملفات تعريف ارتباط (cookies) للتتبع من عندنا.</p>
     <h2>التخزين على جهازك</h2>
-    <p>لوحة تحكم المحرر بس هي اللي بتحتفظ بإعدادات النشر على جهاز المحرر نفسه (local storage)، ومش بيتم إرسالها لأي طرف تالت.</p>
+    <p>لوحة تحكم الموقع بس هي اللي بتحتفظ بإعدادات النشر على جهاز مسؤول النشر (local storage)، ومش بيتم إرسالها لأي طرف تالت.</p>
     <h2>خدمات خارجية</h2>
     <p>الصور والخطوط محفوظة مع الموقع نفسه، ومفيش تتبع إعلاني. لو اتضافت إعلانات مستقبلًا، هيتحدّث هذا البند قبل تشغيلها.</p>
     <h2>روابط لمواقع تانية</h2>
@@ -533,7 +534,7 @@ export function renderPrivacy(site) {
 
 export function render404(site) {
   const body = `<main class="wrap"><div class="pagehead reveal" style="text-align:center"><h1>الصفحة مش موجودة</h1><p>يمكن اللينك قديم أو الخبر اتشال. جرّب ترجع للرئيسية أو تبحث.</p>
-  <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;position:relative"><a class="chip on" href="index.html">الرئيسية</a><a class="chip" href="search.html">بحث</a><a class="chip" href="breaking.html">عاجل</a></div></div></main>`;
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;position:relative"><a class="chip on" href="index.html">الرئيسية</a><a class="chip" href="search.html">بحث</a><a class="chip" href="breaking.html">جديد</a></div></div></main>`;
   return shell({ site, base: '', title: `الصفحة مش موجودة — ${site.name}`, desc: 'الصفحة غير موجودة', canonical: '404.html', active: '', body, noIndex: true });
 }
 
