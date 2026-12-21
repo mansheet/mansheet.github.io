@@ -142,7 +142,7 @@ function footer(site, base) {
 
 function shell({ site, base = '', title, desc, canonical, active, body, jsonld, jsonldExtra, ogType = 'website', ogImage, noIndex }) {
   const full = abs(site, canonical || '');
-  const img = ogImage ? abs(site, ogImage) : abs(site, 'img/logo-512.png');
+  const img = ogImage ? abs(site, ogImage) : abs(site, 'img/og-cover.png');
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -167,6 +167,7 @@ ${noIndex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <meta name="twitter:image" content="${esc(img)}">
 <link rel="icon" href="${base}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="${base}img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="${base}img/favicon-48.png">
 <link rel="apple-touch-icon" href="${base}img/logo-180.png">
 <link rel="preload" href="${base}assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/css/site.css">
