@@ -404,7 +404,7 @@ export function renderArticle(site, all, a) {
 
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'NewsArticle',
-    headline: a.title, description: a.description || '', image: [(a.hero && a.hero.src ? abs(site, a.hero.src) : abs(site, 'img/logo-512.png'))],
+    headline: a.title, description: a.description || '', image: [abs(site, a.ogImage || (a.hero && a.hero.src) || 'img/logo-512.png')],
     datePublished: a.date, dateModified: a.updated || a.date,
     author: { '@type': 'Organization', name: site.name, url: abs(site, '') },
     publisher: { '@type': 'Organization', '@id': abs(site, '') + '#organization', name: site.name, url: abs(site, ''), logo: { '@type': 'ImageObject', url: abs(site, 'img/logo-512.png'), width: 512, height: 512 } },
@@ -427,6 +427,11 @@ export function renderArticle(site, all, a) {
     ...(a.person.sameAs ? { sameAs: a.person.sameAs } : {}),
   } : null;
 
+  const faqLd = (a.faq && a.faq.length) ? {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: a.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  } : null;
+
   const body = `${ticker(site, articles, '../')}<main class="wrap">
   <div class="crumbs"><a href="../index.html">الرئيسية</a><span>/</span><a href="../sections/${section.slug}.html">${esc(section.name)}</a><span>/</span><span>${esc(a.title.slice(0, 40))}…</span></div>
   <article>
@@ -443,7 +448,7 @@ export function renderArticle(site, all, a) {
         ${share}
       </div>
     </header>
-    ${a.hero && a.hero.src ? `<figure class="hero-img"><img src="${esc(asset('../', a.hero.src))}" alt="${esc(a.hero.alt || a.title)}" width="1200" height="700" fetchpriority="high" decoding="async">${a.hero.caption ? `<figcaption class="caption">${esc(a.hero.caption)}</figcaption>` : ''}</figure>` : ''}
+    ${a.hero && a.hero.src ? `<figure class="hero-img"><img src="${esc(asset('../', a.hero.src))}" alt="${esc(a.hero.alt || a.title)}" width="1200" height="675" fetchpriority="high" decoding="async">${a.hero.caption ? `<figcaption class="caption">${esc(a.hero.caption)}</figcaption>` : ''}</figure>` : ''}
     <div class="article-layout">
       <div class="article-body">${bodyHtml(a, '../')}
         ${tags ? `<div class="tags">${tags}</div>` : ''}
@@ -462,8 +467,8 @@ export function renderArticle(site, all, a) {
 
   return shell({
     site, base: '../', title: a.seoTitle || `${a.title} — ${site.name}`,
-    desc: a.description || a.lead || '', canonical: url, active: a.section, body, jsonld, jsonldExtra: personLd, ogType: 'article',
-    ogImage: (a.hero || {}).src,
+    desc: a.description || a.lead || '', canonical: url, active: a.section, body, jsonld, jsonldExtra: [personLd, faqLd].filter(Boolean), ogType: 'article',
+    ogImage: a.ogImage || (a.hero || {}).src,
   });
 }
 
