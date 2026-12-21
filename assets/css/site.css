@@ -289,7 +289,7 @@ button{font-family:inherit}
 .share a,.share button{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;color:#4a5568;background:#fff;transition:all .25s;cursor:pointer}
 .share a:hover,.share button:hover{color:#fff;background:var(--grad);border-color:transparent;transform:translateY(-2px)}
 .hero-img{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);margin-top:26px;position:relative}
-.hero-img img{width:100%;height:460px;object-fit:cover}
+.hero-img img{width:100%;height:auto;display:block}
 .caption{font-size:12px;color:#98a2b3;padding:10px 4px 0;display:flex;gap:6px;align-items:center;justify-content:center;text-align:center}
 
 .article-layout{display:grid;grid-template-columns:1fr 330px;gap:34px;margin-top:34px;align-items:start}
@@ -466,7 +466,7 @@ button{font-family:inherit}
   .article-head .lead{font-size:14px;margin-top:10px;line-height:1.8}
   .article-meta{gap:12px;margin-top:16px}
   .hero-img{margin-top:18px;border-radius:18px}
-  .hero-img img{height:220px}
+  .hero-img img{height:auto}
   .article-layout{margin-top:18px;gap:22px}
   .article-body{padding:22px 18px 26px;border-radius:20px}
   .article-body p{font-size:15px;line-height:1.95}
