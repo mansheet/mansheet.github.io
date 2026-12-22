@@ -299,6 +299,12 @@ export function renderHome(site, all) {
     </div></section>`;
   }
 
+  const profiles = articles.filter((a) => a.person).slice(0, 4);
+  if (profiles.length >= 2) {
+    blocks += `<section class="sec"><div class="sec-head reveal"><h2 class="sec-title">بروفايلات</h2><a class="sec-more" href="sections/celebrities.html">المزيد</a></div>
+      <div class="${gridCls(profiles.length)}">${profiles.map((a, i) => card(a, '', { d: i % 3 ? `d${i % 3}` : '' })).join('')}</div></section>`;
+  }
+
   const D = take(6);
   if (D.length >= 2) blocks += gridBlock(D, 'من الأقسام');
 
@@ -391,8 +397,8 @@ export function renderArticle(site, all, a) {
   const section = sectionOf(site, a.section);
   const url = articleUrl(a);
   const related = articles.filter((x) => x.slug !== a.slug && x.section === a.section).slice(0, 3);
-  const fill = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
-  const rel = (related.length ? related : fill);
+  const fill = articles.filter((x) => x.slug !== a.slug && !related.some((y) => y.slug === x.slug)).slice(0, 4);
+  const rel = related.concat(fill).slice(0, 4);
   const side = articles.filter((x) => x.slug !== a.slug).slice(0, 4);
   const tags = (a.tags || []).map((t) => `<a href="../search.html?q=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('');
   const shareUrl = abs(site, url);
@@ -499,7 +505,7 @@ export function renderSearch(site, all) {
   return shell({ site, base: '', title: `بحث — ${site.name}`, desc: `ابحث في أخبار ${site.name}`, canonical: 'search.html', active: 'search', body, noIndex: true });
 }
 
-export function renderAbout(site) {
+export function renderAbout(site, all) {
   const body = `<main class="wrap"><div class="pagehead reveal"><h1>من نحن</h1><p>منصة عربية تعيد صياغة مواد من مصادرها، وتذكر المصدر مع كل مادة.</p></div>
   <div class="prose">
     <h2>مانشيت إيه؟</h2>
@@ -510,6 +516,8 @@ export function renderAbout(site) {
     <p>كل مادة على الموقع مصدرها مكتوب في آخرها مع لينكه، وبنذكر اسم الوكالة أو الجهة زي ما هي من غير ما نغيّر كلامها. لما مصدرين يختلفوا في معلومة واحدة، بنذكر الروايتين وننسب كل واحدة لصاحبها بدل ما نختار واحدة من عندنا. ولو ظهر خطأ في مادة، بنصححها ونوضح إنها اتعدلت.</p>
     <h2>الصور</h2>
     <p>أغلفة المواد من تصميم المنصة، وبنستخدم صور مرخّصة لما نحتاج صورة حقيقية، مع ذكر مصدرها. مش بنسحب صور من صفحات المصادر من غير إذن.</p>
+    <h2>بروفايلات على الموقع</h2>
+    <p>من البروفايلات المنشورة: ${(norm(all || []).filter((a) => a.person).slice(0, 6)).map((a) => `<a href="articles/${esc(a.slug)}.html">${esc(a.title)}</a>`).join('، ')}.</p>
     <h2>إحنا مين ومش إحنا مين</h2>
     <p>مانشيت مش جريدة، ومش بتدّعي إنها المصدر الأصلي لأي خبر أو معلومة. إحنا منصة تجميع وإعادة صياغة ونقل بمصادرها، والمصدر الأصلي دايمًا مذكور ومربوط. التفاصيل الكاملة في <a href="policy.html">سياسة النشر والمصادر</a>.</p>
   </div></main>`;
@@ -663,7 +671,7 @@ export function buildAll(site, all) {
   add('index.html', renderHome(site, articles));
   add('breaking.html', renderBreaking(site, articles));
   add('search.html', renderSearch(site, articles));
-  add('about.html', renderAbout(site));
+  add('about.html', renderAbout(site, articles));
   add('policy.html', renderPolicy(site));
   add('privacy.html', renderPrivacy(site));
   add('404.html', render404(site));
