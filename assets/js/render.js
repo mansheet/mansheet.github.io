@@ -359,7 +359,8 @@ export function renderSection(site, all, section) {
 
 function figureHtml(i, base) {
   const cap = i.caption ? `<figcaption>${esc(i.caption)}</figcaption>` : '';
-  return `<figure class="inline-fig"><img src="${esc(asset(base, i.src))}" alt="${esc(i.alt || i.caption || '')}" loading="lazy" width="900" height="560">${cap}</figure>`;
+  const w = Number(i.w) || 900; const h = Number(i.h) || 560;
+  return `<figure class="inline-fig"><img src="${esc(asset(base, i.src))}" alt="${esc(i.alt || i.caption || '')}" loading="lazy" width="${w}" height="${h}">${cap}</figure>`;
 }
 
 const linkify = (s) => s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
@@ -458,6 +459,7 @@ export function renderArticle(site, all, a) {
     ${a.hero && a.hero.src ? `<figure class="hero-img"><img src="${esc(asset('../', a.hero.src))}" alt="${esc(a.hero.alt || a.title)}" width="1200" height="675" fetchpriority="high" decoding="async">${a.hero.caption ? `<figcaption class="caption">${esc(a.hero.caption)}</figcaption>` : ''}</figure>` : ''}
     <div class="article-layout">
       <div class="article-body">${bodyHtml(a, '../')}
+        ${(a.gallery && a.gallery.length) ? `<section class="gallery"><h2>${esc(a.galleryTitle || 'من أعماله')}</h2>${a.gallery.map((g) => figureHtml({ src: g.src, caption: g.caption, alt: g.alt || a.title, w: g.w, h: g.h }, '../')).join('')}</section>` : ''}
         ${tags ? `<div class="tags">${tags}</div>` : ''}
       </div>
       <aside class="sidebar">
