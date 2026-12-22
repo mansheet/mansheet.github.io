@@ -385,47 +385,7 @@ async function collectStatic(list) {
    النشر من اللوحة بيدمج مع data/articles.json اللي على اللايف بدل ما يستبدله:
    أي خبر موجود على اللايف ومش في قايمة اللوحة بيفضل زي ما هو، والخبر اللي
    بيتكتب دلوقتي بس هو اللي بيتغلب على نسخة اللايف. */
-async function fetchLiveArticles() {
-  if (cfg && !cfg.local && cfg.repo && cfg.token) {
-    const api = `${cfg.apiBase || 'https://api.github.com'}/repos/${cfg.repo}/contents/data/articles.json?ref=${encodeURIComponent(cfg.branch || 'main')}`;
-    try {
-      const r = await fetch(api, { headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }, cache: 'no-store' });
-      if (r.status === 404) return [];
-      if (r.ok) {
-        const j = await r.json();
-        const raw = String(j.content || '').replace(/\s/g, '');
-        if (raw) {
-          const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
-          const arr = JSON.parse(new TextDecoder().decode(bytes));
-          if (Array.isArray(arr)) return arr;
-        }
-      }
-    } catch (e) { console.warn('live fetch failed', e); }
-  }
-  try {
-    const r = await fetch('../data/articles.json?t=' + Date.now(), { cache: 'no-store' });
-    if (r.ok) { const arr = await r.json(); if (Array.isArray(arr)) return arr; }
-  } catch (e) { console.warn('static live fetch failed', e); }
-  return null;
-}
 
-function mergeWithLive(live, mine, touched, deletedSlugs) {
-  if (!Array.isArray(live)) return mine;
-  const touchedSet = new Set(touched || []);
-  const mineBySlug = new Map((mine || []).filter((a) => a && a.slug).map((a) => [a.slug, a]));
-  const out = []; const seen = new Set();
-  live.forEach((a) => {
-    if (!a || !a.slug || deletedSlugs.has(a.slug)) return;
-    if (touchedSet.has(a.slug) && mineBySlug.has(a.slug)) return;
-    out.push(a); seen.add(a.slug);
-  });
-  (mine || []).forEach((a) => {
-    if (!a || !a.slug || deletedSlugs.has(a.slug) || seen.has(a.slug)) return;
-    out.push(a); seen.add(a.slug);
-  });
-  out.sort((x, y) => String(y.date).localeCompare(String(x.date)));
-  return out;
-}
 
 /* ---------- publish ---------- */
 function setState(txt, cls) {
@@ -433,50 +393,118 @@ function setState(txt, cls) {
 }
 function log(msg) { const s = $('#pubStatus'); s.textContent += (s.textContent ? '\n' : '') + msg; }
 
-async function publish(nextArticles, { message = 'نشر من لوحة التحكم', deleted = [], images = [], full = false, touched = [] } = {}) {
+function ghHeaders() {
+  return { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+}
+
+/* أحدث نسخة من الريبو. لو القراءة فشلت بنوقف النشر — مفيش fallback على نسخة مخبّأة. */
+async function readLatestGitHub() {
+  const api = `${cfg.apiBase || 'https://api.github.com'}/repos/${cfg.repo}`;
+  const h = ghHeaders();
+  const refRes = await fetch(`${api}/git/ref/heads/${cfg.branch}`, { headers: h, cache: 'no-store' });
+  if (refRes.status === 404) return { list: [], rev: null, tree: null };
+  if (!refRes.ok) throw new Error(`مقدرتش أقرأ آخر نسخة من الريبو (${refRes.status}) — النشر اتوقف.`);
+  const rev = (await refRes.json()).object.sha;
+  const cRes = await fetch(`${api}/git/commits/${rev}`, { headers: h, cache: 'no-store' });
+  if (!cRes.ok) throw new Error(`مقدرتش أقرأ الكوميت الأخير (${cRes.status}) — النشر اتوقف.`);
+  const tree = (await cRes.json()).tree.sha;
+  const fRes = await fetch(`${api}/contents/data/articles.json?ref=${encodeURIComponent(rev)}`, { headers: h, cache: 'no-store' });
+  if (fRes.status === 404) return { list: [], rev, tree };
+  if (!fRes.ok) throw new Error(`مقدرتش أقرأ data/articles.json من آخر نسخة (${fRes.status}) — النشر اتوقف.`);
+  const j = await fRes.json();
+  const raw = String(j.content || '').replace(/\s/g, '');
+  const list = raw ? JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw), (c) => c.charCodeAt(0)))) : [];
+  if (!Array.isArray(list)) throw new Error('data/articles.json في الريبو مش قائمة — النشر اتوقف.');
+  return { list, rev, tree };
+}
+
+async function readLatestLocal() {
+  const r = await fetch('../data/articles.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('مقدرتش أقرأ أحدث نسخة من الموقع المحلي — النشر اتوقف.');
+  const list = await r.json();
+  if (!Array.isArray(list)) throw new Error('data/articles.json مش قائمة — النشر اتوقف.');
+  return { list, rev: null, tree: null };
+}
+
+/* العملية الصريحة بس اللي بتتطبق على أحدث نسخة: إضافة/تعديل خبر واحد أو حذف خبر واحد. */
+function applyOp(base, op) {
+  const list = (base || []).slice();
+  const deletedPaths = [];
+  if (!op || op.type === 'noop') return { list, deletedPaths };
+  if (op.type === 'delete') {
+    const i = list.findIndex((x) => x && x.slug === op.slug);
+    if (i > -1) {
+      const gone = list.splice(i, 1)[0];
+      deletedPaths.push(`articles/${gone.slug}.html`, ...imagePaths(gone));
+    }
+    return { list, deletedPaths };
+  }
+  if (op.type === 'upsert') {
+    const a = op.article;
+    if (op.oldSlug && op.oldSlug !== a.slug) {
+      const j = list.findIndex((x) => x && x.slug === op.oldSlug);
+      if (j > -1) { const gone = list.splice(j, 1)[0]; deletedPaths.push(`articles/${gone.slug}.html`, ...imagePaths(gone)); }
+    }
+    const i = list.findIndex((x) => x && (x.slug === a.slug || (a.id && x.id === a.id)));
+    if (i > -1) list[i] = a; else list.unshift(a);
+    list.sort((x, y) => String(y.date).localeCompare(String(x.date)));
+    return { list, deletedPaths };
+  }
+  return { list, deletedPaths };
+}
+
+async function publishOp(op, { message = 'نشر من لوحة التحكم', images = [], full = false } = {}) {
   if (busy) return;
   busy = true;
   $('#publishBtn').disabled = true; $('#publishAll').disabled = true;
   setState('بنشر…', 'gray');
   $('#pubStatus').textContent = '';
   try {
-    const deletedSlugs = new Set();
-    deleted.forEach((p) => { const m = /^articles\/(.+)\.html$/.exec(String(p)); if (m) deletedSlugs.add(m[1]); });
-    const live = await fetchLiveArticles();
-    const merged = mergeWithLive(live, nextArticles, touched, deletedSlugs);
-    if (Array.isArray(live)) {
-      const kept = merged.length - nextArticles.filter((a) => !deletedSlugs.has(a.slug)).length;
-      log(`دمج مع اللايف: ${live.length} على اللايف، ${nextArticles.length} في اللوحة، الناتج ${merged.length}${kept > 0 ? ` (اتحفظ ${kept} خبر موجود على اللايف بس)` : ''}`);
-    } else {
-      log('تحذير: مقدرتش أقرأ اللايف — هنشر من قايمة اللوحة بس.');
+    let attempt = 0, done = false;
+    while (!done) {
+      attempt++;
+      const latest = cfg.local ? await readLatestLocal() : await readLatestGitHub();
+      const applied = applyOp(latest.list, op);
+      const next = applied.list;
+      const after = snapshotFiles(next);
+      after['data/articles.json'] = JSON.stringify(next, null, 1);
+      after['data/site.json'] = JSON.stringify(site, null, 1);
+      const baseSnap = snapshotFiles(latest.list);
+      baseSnap['data/articles.json'] = JSON.stringify(latest.list, null, 1);
+      baseSnap['data/site.json'] = JSON.stringify(site, null, 1);
+      const payload = Object.keys(after)
+        .filter((k) => full || baseSnap[k] !== after[k])
+        .map((k) => ({ path: k, content: after[k] }));
+      images.forEach((im) => payload.push({ path: im.path, base64: im.base64 }));
+      applied.deletedPaths.forEach((p) => payload.push({ path: p, delete: true }));
+      log(`نسخة الريبو: ${latest.list.length} خبر · بعد العملية: ${next.length} · ملفات هتتنشر: ${payload.length} (منهم ${images.length} صورة)`);
+      if (full) {
+        setState('بجهّز الملفات…', 'gray');
+        const statics = await collectStatic(next);
+        const have = new Set(payload.map((p) => p.path));
+        statics.forEach((st) => { if (!have.has(st.path)) payload.push(st); });
+        log(`ملفات أساسية اتقرأت: ${statics.length}`);
+      }
+      if (!payload.length) { log('مفيش تغييرات.'); setState('مفيش تغييرات', 'gray'); done = true; break; }
+      try {
+        if (cfg.local) await writeLocal(payload);
+        else await writeGitHub(payload, message, latest);
+        articles = next;
+        renderList();
+        baseline = after;
+        setState('تم النشر ✓', 'green');
+        log('تم النشر. اللينك: ' + (cfg.baseUrl || '') + 'index.html');
+        const slug = op && op.article ? op.article.slug : (op && op.slug);
+        if (slug) log('صفحة الخبر: ' + (cfg.baseUrl || '') + 'articles/' + slug + '.html');
+        done = true;
+      } catch (e) {
+        if (e && e.retry && attempt < 3) {
+          log(`الريبو اتغير أثناء النشر (محاولة ${attempt}) — بعيد المحاولة من أحدث نسخة…`);
+          continue;
+        }
+        throw e;
+      }
     }
-    nextArticles = merged;
-    articles = merged;
-    renderList();
-    const after = snapshotFiles(nextArticles);
-    after['data/articles.json'] = JSON.stringify(nextArticles, null, 1);
-    after['data/site.json'] = JSON.stringify(site, null, 1);
-    const payload = Object.keys(after)
-      .filter((k) => full || baseline[k] !== after[k])
-      .map((k) => ({ path: k, content: after[k] }));
-    images.forEach((im) => payload.push({ path: im.path, base64: im.base64 }));
-    deleted.forEach((p) => payload.push({ path: p, delete: true }));
-    if (full) {
-      setState('بجهّز الملفات…', 'gray');
-      const statics = await collectStatic(nextArticles);
-      const have = new Set(payload.map((p) => p.path));
-      statics.forEach((st) => { if (!have.has(st.path)) payload.push(st); });
-      log(`ملفات أساسية اتقرأت: ${statics.length}`);
-    }
-    log(`ملفات هتتنشر: ${payload.length} (منهم ${images.length} صورة)`);
-    if (!payload.length) { log('مفيش تغييرات.'); setState('مفيش تغييرات', 'gray'); return; }
-    if (cfg.local) await publishLocal(payload);
-    else await publishGitHub(payload, message);
-    baseline = after;
-    setState('تم النشر ✓', 'green');
-    log('تم النشر. اللينك: ' + (cfg.baseUrl || '') + 'index.html');
-    const first = nextArticles.find((x) => x.slug === (current ? current.slug : ''));
-    if (first) log('صفحة الخبر: ' + (cfg.baseUrl || '') + 'articles/' + first.slug + '.html');
   } catch (e) {
     console.error(e);
     setState('فشل النشر', 'red');
@@ -487,16 +515,16 @@ async function publish(nextArticles, { message = 'نشر من لوحة التح�
   }
 }
 
-async function publishLocal(payload) {
+async function writeLocal(payload) {
   const r = await fetch('/__publish', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ files: payload }) });
   if (!r.ok) throw new Error('السيرفر المحلي رفض النشر: ' + r.status);
   const j = await r.json();
   log(`اتكتب ${j.written} ملف محليًا.`);
 }
 
-async function publishGitHub(payload, message) {
+async function writeGitHub(payload, message, latest) {
   const api = `${cfg.apiBase || 'https://api.github.com'}/repos/${cfg.repo}`;
-  const h = { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  const h = ghHeaders();
   const fail = (r, what) => r.json().catch(() => ({})).then((e) => {
     const m = e && e.message ? e.message : String(r.status);
     if (r.status === 401) throw new Error('التوكن غير صالح أو منتهي (401). اعمل توكن جديد والصقه في الإعدادات.');
@@ -509,18 +537,8 @@ async function publishGitHub(payload, message) {
   const repoRes = await fetch(api, { headers: h });
   if (!repoRes.ok) return fail(repoRes, 'الريبو');
 
-  const refRes = await fetch(`${api}/git/ref/heads/${cfg.branch}`, { headers: h });
-  let parent = null, baseTree = null;
-  if (refRes.status === 404) {
-    log(`فرع ${cfg.branch} مش موجود — ده أول كوميت، هيتعمل الآن.`);
-  } else if (!refRes.ok) {
-    return fail(refRes, `فرع ${cfg.branch}`);
-  } else {
-    const ref = await refRes.json();
-    parent = ref.object.sha;
-    const head = await ok(await fetch(`${api}/git/commits/${parent}`, { headers: h }), 'آخر كوميت');
-    baseTree = head.tree.sha;
-  }
+  const parent = latest.rev;
+  const baseTree = latest.tree;
 
   const tree = [];
   let n = 0;
@@ -539,7 +557,17 @@ async function publishGitHub(payload, message) {
   const commit = await ok(await fetch(`${api}/git/commits`, { method: 'POST', headers: h, body: JSON.stringify(commitBody) }), 'عمل كوميت');
 
   if (parent) {
-    await ok(await fetch(`${api}/git/refs/heads/${cfg.branch}`, { method: 'PATCH', headers: h, body: JSON.stringify({ sha: commit.sha }) }), 'تحديث الفرع');
+    const r = await fetch(`${api}/git/refs/heads/${cfg.branch}`, { method: 'PATCH', headers: h, body: JSON.stringify({ sha: commit.sha, force: false }) });
+    if (!r.ok) {
+      const body = await r.json().catch(() => ({}));
+      const msg = String((body && body.message) || r.status);
+      if (r.status === 422 || /fast forward|does not match/i.test(msg)) {
+        const err = new Error('الفرع اتغيّر أثناء النشر');
+        err.retry = true;
+        throw err;
+      }
+      return fail(r, 'تحديث الفرع');
+    }
   } else {
     await ok(await fetch(`${api}/git/refs`, { method: 'POST', headers: h, body: JSON.stringify({ ref: `refs/heads/${cfg.branch}`, sha: commit.sha }) }), 'إنشاء الفرع');
     log(`اتعمل فرع ${cfg.branch} بأول كوميت.`);
@@ -588,11 +616,10 @@ $('#publishBtn').addEventListener('click', () => {
   const next = articles.slice();
   if (idx > -1) next[idx] = a; else next.unshift(a);
   next.sort((x, y) => String(y.date).localeCompare(String(x.date)));
-  const deleted = [];
-  if (current && current.slug && current.slug !== a.slug) { deleted.push(`articles/${current.slug}.html`); imagePaths(current).forEach((p) => deleted.push(p)); }
+  const oldSlug = current && current.slug && current.slug !== a.slug ? current.slug : null;
   articles = next;
   renderList();
-  publish(next, { message: `نشر: ${a.title}`, deleted, images, touched: [a.slug] }).then(() => {
+  publishOp({ type: 'upsert', article: a, oldSlug }, { message: `نشر: ${a.title}`, images }).then(() => {
     current = a; heroData = null; inlineState = a.inline.map((i) => ({ ...i, dataUrl: null }));
     setHeroPreview(a.hero.src); renderInline(); updateCounts();
     $('#edTitle').textContent = 'تعديل خبر';
@@ -602,7 +629,7 @@ $('#publishBtn').addEventListener('click', () => {
 
 $('#publishAll').addEventListener('click', () => {
   if (!confirm('نشر الموقع كامل: كل الصفحات + الملفات الأساسية (CSS/JS/خطوط/لوجو) + البيانات. مناسبة لأول رفع أو لو حاجة اتشالت من الريبو. نكمل؟')) return;
-  publish(articles, { message: 'نشر الموقع كامل', full: true, touched: articles.map((a) => a.slug) });
+  publishOp({ type: 'noop' }, { message: 'نشر الموقع كامل', full: true });
 });
 
 async function removeArticle(a) {
@@ -610,7 +637,7 @@ async function removeArticle(a) {
   const next = articles.filter((x) => x.id !== a.id);
   articles = next;
   renderList(); resetEditor();
-  await publish(next, { message: `حذف: ${a.title}`, deleted: [`articles/${a.slug}.html`, ...imagePaths(a)] });
+  await publishOp({ type: 'delete', slug: a.slug }, { message: `حذف: ${a.title}` });
 }
 
 /* ---------- boot ---------- */
