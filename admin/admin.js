@@ -381,19 +381,78 @@ async function collectStatic(list) {
   return out;
 }
 
+/* ---------- دمج مع اللايف ----------
+   النشر من اللوحة بيدمج مع data/articles.json اللي على اللايف بدل ما يستبدله:
+   أي خبر موجود على اللايف ومش في قايمة اللوحة بيفضل زي ما هو، والخبر اللي
+   بيتكتب دلوقتي بس هو اللي بيتغلب على نسخة اللايف. */
+async function fetchLiveArticles() {
+  if (cfg && !cfg.local && cfg.repo && cfg.token) {
+    const api = `${cfg.apiBase || 'https://api.github.com'}/repos/${cfg.repo}/contents/data/articles.json?ref=${encodeURIComponent(cfg.branch || 'main')}`;
+    try {
+      const r = await fetch(api, { headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }, cache: 'no-store' });
+      if (r.status === 404) return [];
+      if (r.ok) {
+        const j = await r.json();
+        const raw = String(j.content || '').replace(/\s/g, '');
+        if (raw) {
+          const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
+          const arr = JSON.parse(new TextDecoder().decode(bytes));
+          if (Array.isArray(arr)) return arr;
+        }
+      }
+    } catch (e) { console.warn('live fetch failed', e); }
+  }
+  try {
+    const r = await fetch('../data/articles.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) { const arr = await r.json(); if (Array.isArray(arr)) return arr; }
+  } catch (e) { console.warn('static live fetch failed', e); }
+  return null;
+}
+
+function mergeWithLive(live, mine, touched, deletedSlugs) {
+  if (!Array.isArray(live)) return mine;
+  const touchedSet = new Set(touched || []);
+  const mineBySlug = new Map((mine || []).filter((a) => a && a.slug).map((a) => [a.slug, a]));
+  const out = []; const seen = new Set();
+  live.forEach((a) => {
+    if (!a || !a.slug || deletedSlugs.has(a.slug)) return;
+    if (touchedSet.has(a.slug) && mineBySlug.has(a.slug)) return;
+    out.push(a); seen.add(a.slug);
+  });
+  (mine || []).forEach((a) => {
+    if (!a || !a.slug || deletedSlugs.has(a.slug) || seen.has(a.slug)) return;
+    out.push(a); seen.add(a.slug);
+  });
+  out.sort((x, y) => String(y.date).localeCompare(String(x.date)));
+  return out;
+}
+
 /* ---------- publish ---------- */
 function setState(txt, cls) {
   const p = $('#statePill'); p.textContent = txt; p.className = 'pill ' + (cls || 'gray');
 }
 function log(msg) { const s = $('#pubStatus'); s.textContent += (s.textContent ? '\n' : '') + msg; }
 
-async function publish(nextArticles, { message = 'نشر من لوحة التحكم', deleted = [], images = [], full = false } = {}) {
+async function publish(nextArticles, { message = 'نشر من لوحة التحكم', deleted = [], images = [], full = false, touched = [] } = {}) {
   if (busy) return;
   busy = true;
   $('#publishBtn').disabled = true; $('#publishAll').disabled = true;
   setState('بنشر…', 'gray');
   $('#pubStatus').textContent = '';
   try {
+    const deletedSlugs = new Set();
+    deleted.forEach((p) => { const m = /^articles\/(.+)\.html$/.exec(String(p)); if (m) deletedSlugs.add(m[1]); });
+    const live = await fetchLiveArticles();
+    const merged = mergeWithLive(live, nextArticles, touched, deletedSlugs);
+    if (Array.isArray(live)) {
+      const kept = merged.length - nextArticles.filter((a) => !deletedSlugs.has(a.slug)).length;
+      log(`دمج مع اللايف: ${live.length} على اللايف، ${nextArticles.length} في اللوحة، الناتج ${merged.length}${kept > 0 ? ` (اتحفظ ${kept} خبر موجود على اللايف بس)` : ''}`);
+    } else {
+      log('تحذير: مقدرتش أقرأ اللايف — هنشر من قايمة اللوحة بس.');
+    }
+    nextArticles = merged;
+    articles = merged;
+    renderList();
     const after = snapshotFiles(nextArticles);
     after['data/articles.json'] = JSON.stringify(nextArticles, null, 1);
     after['data/site.json'] = JSON.stringify(site, null, 1);
@@ -533,7 +592,7 @@ $('#publishBtn').addEventListener('click', () => {
   if (current && current.slug && current.slug !== a.slug) { deleted.push(`articles/${current.slug}.html`); imagePaths(current).forEach((p) => deleted.push(p)); }
   articles = next;
   renderList();
-  publish(next, { message: `نشر: ${a.title}`, deleted, images }).then(() => {
+  publish(next, { message: `نشر: ${a.title}`, deleted, images, touched: [a.slug] }).then(() => {
     current = a; heroData = null; inlineState = a.inline.map((i) => ({ ...i, dataUrl: null }));
     setHeroPreview(a.hero.src); renderInline(); updateCounts();
     $('#edTitle').textContent = 'تعديل خبر';
@@ -543,7 +602,7 @@ $('#publishBtn').addEventListener('click', () => {
 
 $('#publishAll').addEventListener('click', () => {
   if (!confirm('نشر الموقع كامل: كل الصفحات + الملفات الأساسية (CSS/JS/خطوط/لوجو) + البيانات. مناسبة لأول رفع أو لو حاجة اتشالت من الريبو. نكمل؟')) return;
-  publish(articles, { message: 'نشر الموقع كامل', full: true });
+  publish(articles, { message: 'نشر الموقع كامل', full: true, touched: articles.map((a) => a.slug) });
 });
 
 async function removeArticle(a) {
