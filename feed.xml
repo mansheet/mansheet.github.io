@@ -6,8 +6,22 @@
     <atom:link href="https://mansheet.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>منصة عربية مستقلة: بروفايلات وقصص وأخبار بمصادرها من مصر والعالم والمحافظات والاقتصاد والصحة والفن والمشاهير.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Thu, 24 Dec 2026 11:40:00 +0200</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 14:25:00 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>قطر تدين استهداف ناقلة الغاز «الشمال» وتعتبره عملًا عدائيًا</title>
+      <link>https://mansheet.github.io/articles/qatar-condemns-tanker-attack.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/qatar-condemns-tanker-attack.html</guid>
+      <description>وزارة الخارجية القطرية أدانت استهداف ناقلة الغاز الطبيعي المسال «الشمال» أثناء إبحارها في الخليج العربي، واعتبرته عملًا عدائيًا وانتهاكًا للقانون الدولي.</description>
+      <pubDate>Thu, 24 Dec 2026 14:25:00 +0200</pubDate>
+    </item>
+    <item>
+      <title>الكويت: أمير البلاد يستقبل ملك الأردن في زيارة أخوية</title>
+      <link>https://mansheet.github.io/articles/kuwait-jordan-visit.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/kuwait-jordan-visit.html</guid>
+      <description>أمير الكويت الشيخ مشعل الأحمد الجابر الصباح استقبل الملك عبد الله الثاني في قصر بيان، وبحثا تعزيز التعاون الثنائي وآخر المستجدات الإقليمية والدولية.</description>
+      <pubDate>Thu, 24 Dec 2026 14:20:00 +0200</pubDate>
+    </item>
     <item>
       <title>السعودية: توسيع غابات المانجروف على سواحل جازان بأكثر من ٣ ملايين شجرة</title>
       <link>https://mansheet.github.io/articles/jazan-mangroves-expansion.html</link>
@@ -133,20 +147,6 @@
       <guid isPermaLink="true">https://mansheet.github.io/articles/finance-ministry-health-financing.html</guid>
       <description>ياسر صبحي: نبحث مع البنك الدولي آليات جديدة لتحفيز مشاركة القطاع الخاص في تطوير الخدمات الطبية، والقطاع الخاص يسهم بنحو ٣٥٪ من خدمات التأمين الصحي الشامل.</description>
       <pubDate>Sun, 20 Dec 2026 14:06:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>وزير الصحة: لا يوجد متحور جديد لكورونا في مصر.. والإصابات أقل من العام الماضي</title>
-      <link>https://mansheet.github.io/articles/health-minister-no-new-covid-variant.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/health-minister-no-new-covid-variant.html</guid>
-      <description>خالد عبد الغفار ينفي وجود متحور جديد لكورونا، ويؤكد أن الأدوار التنفسية مرتبطة بالموسم السنوي، ومعدلات الإصابة في الأسبوع الأول من ديسمبر أقل من الفترة نفسها من العام الماضي.</description>
-      <pubDate>Sun, 20 Dec 2026 01:29:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>البنك المركزي يثبّت أسعار الفائدة عند ٢٠٪ للإيداع و٢١٪ للإقراض</title>
-      <link>https://mansheet.github.io/articles/central-bank-holds-rates-december-2026.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/central-bank-holds-rates-december-2026.html</guid>
-      <description>لجنة السياسة النقدية أبقت أسعار العائد الأساسية دون تغيير، مع تسارع التضخم السنوي إلى ١٤٫٣٪ في نوفمبر ونمو ٤٫٩٪ في الربع الثالث من ٢٠٢٦.</description>
-      <pubDate>Thu, 17 Dec 2026 15:57:00 +0200</pubDate>
     </item>
   </channel>
 </rss>
