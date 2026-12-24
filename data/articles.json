@@ -1,5 +1,33 @@
 [
   {
+    "id": "a-videostyler-20261224",
+    "slug": "videostyler",
+    "title": "VideoStyler — أداة تطلّع من الفيديو الواحد نسخ بستايلات مختلفة",
+    "seoTitle": "VideoStyler | نسخ متعددة من الفيديو الواحد بستايلات مختلفة",
+    "description": "VideoStyler أداة ويب بتاخد فيديو وتطلّع منه نسخ بستايلات مختلفة: زوم أكشن، وانعكاس، وتدريج سينمائي غامق.",
+    "lead": "VideoStyler أداة ويب بتاخد فيديو وتطلّع منه نسخ بستايلات مختلفة: زوم أكشن، وانعكاس، وتدريج سينمائي غامق.",
+    "section": "egypt",
+    "date": "2026-12-24T11:10:00+02:00",
+    "updated": "2026-12-24T11:10:00+02:00",
+    "author": "إعداد مانشيت",
+    "hero": {
+      "src": "img/videostyler-hero.jpg",
+      "alt": "VideoStyler — أداة لنسخ الفيديو بستايلات مختلفة",
+      "caption": "تصميم مانشيت"
+    },
+    "ogImage": "img/videostyler-og.jpg",
+    "breaking": false,
+    "featured": false,
+    "views": 0,
+    "tags": [
+      "VideoStyler",
+      "أدوات",
+      "فيديو",
+      "مونتاج"
+    ],
+    "body": "## جرّبها\n\nالأداة متاحة على {{TOOL_URL}} — [جرّب VideoStyler]({{TOOL_URL}})."
+  },
+  {
     "id": "a-balla-20261223",
     "slug": "alshafee-balla-sudanese-writer",
     "title": "الشفيع بله .. كاتب وصانع محتوى سوداني",
