@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mansheet.github.io/</loc><lastmod>2026-12-24</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://mansheet.github.io/breaking.html</loc><lastmod>2026-12-24</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mansheet.github.io/sections/egypt.html</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mansheet.github.io/</loc><lastmod>2026-12-23</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mansheet.github.io/breaking.html</loc><lastmod>2026-12-23</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mansheet.github.io/sections/egypt.html</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://mansheet.github.io/sections/world.html</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://mansheet.github.io/sections/celebrities.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mansheet.github.io/sections/provinces.html</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mansheet.github.io/sections/provinces.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://mansheet.github.io/sections/economy.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://mansheet.github.io/sections/health.html</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://mansheet.github.io/sections/art.html</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mansheet.github.io/articles/videostyler.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mansheet.github.io/articles/alshafee-balla-sudanese-writer.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mansheet.github.io/articles/abdelrahman-abosaud-tech-expert.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mansheet.github.io/articles/mohamed-hamed-decor-engineer.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -29,7 +28,7 @@
   <url><loc>https://mansheet.github.io/articles/health-minister-no-new-covid-variant.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mansheet.github.io/articles/central-bank-holds-rates-december-2026.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mansheet.github.io/articles/economic-transformation-program-conference-dec-24.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mansheet.github.io/about.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://mansheet.github.io/policy.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://mansheet.github.io/privacy.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://mansheet.github.io/about.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://mansheet.github.io/policy.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://mansheet.github.io/privacy.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.2</priority></url>
 </urlset>
