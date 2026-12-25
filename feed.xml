@@ -1,152 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>مانشيت</title>
-    <link>https://mansheet.github.io/</link>
-    <atom:link href="https://mansheet.github.io/feed.xml" rel="self" type="application/rss+xml" />
-    <description>منصة عربية مستقلة: بروفايلات وقصص وأخبار بمصادرها من مصر والعالم والمحافظات والاقتصاد والصحة والفن والمشاهير.</description>
+    <title>بوابة العتبة</title>
+    <link>https://mohamedgemymedia.github.io/bawabet-alataba/</link>
+    <atom:link href="https://mohamedgemymedia.github.io/bawabet-alataba/feed.xml" rel="self" type="application/rss+xml" />
+    <description>بوابة إخبارية مصرية مستقلة: أخبار مصر والمحافظات والاقتصاد والفن والصحة والرياضة وحول العالم، بمصادرها الرسمية.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Fri, 25 Dec 2026 10:01:00 +0200</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 14:38:00 +0200</lastBuildDate>
     <generator>mansheet</generator>
     <item>
-      <title>السعودية: وزير الدفاع يبحث مع نظيره الصيني تعزيز التعاون العسكري في بكين</title>
-      <link>https://mansheet.github.io/articles/saudi-china-defense-talks-beijing.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/saudi-china-defense-talks-beijing.html</guid>
-      <description>وزير الدفاع السعودي الأمير خالد بن سلمان بحث مع وزير الدفاع الصيني الفريق أول دونغ جون في بكين تعزيز مسارات التعاون العسكري والدفاعي بين البلدين.</description>
-      <pubDate>Fri, 25 Dec 2026 10:01:00 +0200</pubDate>
+      <title>الأهلي وسبورتنج يبدآن نهائيات دوري سيدات الطائرة بالفوز</title>
+      <link>https://mohamedgemymedia.github.io/bawabet-alataba/articles/volleyball-women-finals.html</link>
+      <guid isPermaLink="true">https://mohamedgemymedia.github.io/bawabet-alataba/articles/volleyball-women-finals.html</guid>
+      <description>الأهلي وسبورتنج استهلا نهائيات دوري المرتبط لسيدات الكرة الطائرة ٢٠٢٦-٢٠٢٧ بالفوز في مواجهتي السيدات والناشئات على صالة حسن مصطفى.</description>
+      <category>رياضة</category>
+      <pubDate>Fri, 25 Dec 2026 14:38:00 +0200</pubDate>
     </item>
     <item>
-      <title>السعودية: بدء تسجيل بيانات حجاج الداخل لموسم ١٤٤٨ عبر تطبيق «نسك»</title>
-      <link>https://mansheet.github.io/articles/saudi-hajj-domestic-registration-1448.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/saudi-hajj-domestic-registration-1448.html</guid>
-      <description>وزارة الحج والعمرة السعودية أعلنت إطلاق تسجيل بيانات الراغبين في الحج من داخل المملكة لموسم ١٤٤٨هـ عبر تطبيق «نسك» على مرحلتين، الثانية لحجز الباقات بدءًا من ٣٠ ديسمبر.</description>
-      <pubDate>Fri, 25 Dec 2026 09:58:00 +0200</pubDate>
+      <title>البترول: حفر ٨٩٠ بئرًا خلال عامين لمواجهة التناقص الطبيعي للإنتاج</title>
+      <link>https://mohamedgemymedia.github.io/bawabet-alataba/articles/petroleum-890-wells.html</link>
+      <guid isPermaLink="true">https://mohamedgemymedia.github.io/bawabet-alataba/articles/petroleum-890-wells.html</guid>
+      <description>وزارة البترول والثروة المعدنية أعلنت أن عدد الآبار المحفورة خلال عامي ٢٠٢٥ و٢٠٢٦ بلغ نحو ٨٩٠ بئرًا، بارتفاع من ٤٠٨ آبار في ٢٠٢٥ إلى ٤٨٢ في ٢٠٢٦.</description>
+      <category>اقتصاد</category>
+      <pubDate>Fri, 25 Dec 2026 14:36:00 +0200</pubDate>
     </item>
     <item>
-      <title>مصر ترحب بإعلان ترامب هدنة مؤقتة بين روسيا وأوكرانيا</title>
-      <link>https://mansheet.github.io/articles/egypt-welcomes-ukraine-truce.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/egypt-welcomes-ukraine-truce.html</guid>
-      <description>وزارة الخارجية المصرية أعربت عن ترحيبها بإعلان الرئيس الأمريكي دونالد ترامب التوصل إلى هدنة مؤقتة بين روسيا وأوكرانيا، وأملها أن تكون أساسًا لتسوية سياسية شاملة.</description>
-      <pubDate>Fri, 25 Dec 2026 09:55:00 +0200</pubDate>
+      <title>دار الأوبرا تفتح العام الجديد بباليه «كسارة البندق» على المسرح الكبير</title>
+      <link>https://mohamedgemymedia.github.io/bawabet-alataba/articles/opera-nutcracker-christmas.html</link>
+      <guid isPermaLink="true">https://mohamedgemymedia.github.io/bawabet-alataba/articles/opera-nutcracker-christmas.html</guid>
+      <description>دار الأوبرا المصرية انطلقت بعروض باليه «كسارة البندق» لفرقة باليه أوبرا القاهرة بمصاحبة أوركسترا أوبرا القاهرة، وسط حضور جماهيري كبير ولافتة «كامل العدد».</description>
+      <category>فن</category>
+      <pubDate>Fri, 25 Dec 2026 14:34:00 +0200</pubDate>
     </item>
     <item>
-      <title>قطر تدين استهداف ناقلة الغاز «الشمال» وتعتبره عملًا عدائيًا</title>
-      <link>https://mansheet.github.io/articles/qatar-condemns-tanker-attack.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/qatar-condemns-tanker-attack.html</guid>
-      <description>وزارة الخارجية القطرية أدانت استهداف ناقلة الغاز الطبيعي المسال «الشمال» أثناء إبحارها في الخليج العربي، واعتبرته عملًا عدائيًا وانتهاكًا للقانون الدولي.</description>
-      <pubDate>Thu, 24 Dec 2026 14:25:00 +0200</pubDate>
+      <title>مجلس الوزراء: صندوق مصر السيادي وجهاز مستقبل مصر ينفذان المشروعات ذات الأولوية</title>
+      <link>https://mohamedgemymedia.github.io/bawabet-alataba/articles/cabinet-sovereign-fund-projects.html</link>
+      <guid isPermaLink="true">https://mohamedgemymedia.github.io/bawabet-alataba/articles/cabinet-sovereign-fund-projects.html</guid>
+      <description>المتحدث باسم مجلس الوزراء قال إن البرنامج الوطني للتحول الاقتصادي ٢٠٢٧-٢٠٣٠ يستهدف تعظيم المشاركة في مشروعات التنمية، وإن الكيانين مملوكان بالكامل للدولة.</description>
+      <category>أخبار مصر</category>
+      <pubDate>Fri, 25 Dec 2026 14:32:00 +0200</pubDate>
     </item>
     <item>
-      <title>الكويت: أمير البلاد يستقبل ملك الأردن في زيارة أخوية</title>
-      <link>https://mansheet.github.io/articles/kuwait-jordan-visit.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/kuwait-jordan-visit.html</guid>
-      <description>أمير الكويت الشيخ مشعل الأحمد الجابر الصباح استقبل الملك عبد الله الثاني في قصر بيان، وبحثا تعزيز التعاون الثنائي وآخر المستجدات الإقليمية والدولية.</description>
-      <pubDate>Thu, 24 Dec 2026 14:20:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>السعودية: توسيع غابات المانجروف على سواحل جازان بأكثر من ٣ ملايين شجرة</title>
-      <link>https://mansheet.github.io/articles/jazan-mangroves-expansion.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/jazan-mangroves-expansion.html</guid>
-      <description>المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر يعمل على توسيع استزراع المانجروف على الشريط الساحلي لجازان بأكثر من ٣ ملايين شجرة.</description>
-      <pubDate>Thu, 24 Dec 2026 11:40:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>الكويت: إحباط مخطط إرهابي لاستهداف منشأة حيوية وضبط مواطن قبل التنفيذ</title>
-      <link>https://mansheet.github.io/articles/kuwait-foils-terror-plot.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/kuwait-foils-terror-plot.html</guid>
-      <description>وزارة الداخلية الكويتية أعلنت إحباط مخطط إرهابي كان يستهدف إحدى المنشآت الحيوية في البلاد، وضبط مواطن قبل إقدامه على التنفيذ.</description>
-      <pubDate>Thu, 24 Dec 2026 11:35:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>الشفيع بله .. كاتب وصانع محتوى سوداني</title>
-      <link>https://mansheet.github.io/articles/alshafee-balla-sudanese-writer.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/alshafee-balla-sudanese-writer.html</guid>
-      <description>الشفيع بله كاتب وصانع محتوى سوداني، وُلد في 2 نوفمبر 2002، ويقيم في العاصمة الخرطوم. يهتم بالكتابة الأدبية والصحفية وصناعة المحتوى الرقمي، ويُعنى بتناول القضايا الإنسانية والاجتماعية والثقافية، مع اهتمام خاص بالهوية السودانية والمجتمع.</description>
-      <pubDate>Wed, 23 Dec 2026 18:32:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>عبدالرحمن أبو السعود.. خبير تقني في استعادة الحسابات الإلكترونية وحلول المشكلات الرقمية ومكافحة الابتزاز الإلكتروني</title>
-      <link>https://mansheet.github.io/articles/abdelrahman-abosaud-tech-expert.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/abdelrahman-abosaud-tech-expert.html</guid>
-      <description>في ظل التطور المتسارع للعالم الرقمي، أصبحت المشكلات التقنية التي تواجه المستخدمين على منصات التواصل الاجتماعي والتطبيقات الإلكترونية من أبرز التحديات التي تتطلب خبرة ومعرفة تقنية متخصصة.</description>
-      <pubDate>Wed, 23 Dec 2026 11:10:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>محمد حامد عبدالمعطي محمود — معماري يرسم الفراغ ويُخرجه إلى النور</title>
-      <link>https://mansheet.github.io/articles/mohamed-hamed-decor-engineer.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/mohamed-hamed-decor-engineer.html</guid>
-      <description>في عالمٍ تتقاطع فيه العمارة مع التصميم الداخلي والإخراج البصري، يبرز اسم المهندس محمد حامد كأحد النماذج الشابة التي جمعت بين الفكر المعماري والحس الفني والخبرة العملية المتنوعة.</description>
-      <pubDate>Wed, 23 Dec 2026 01:45:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>محمد جيمي — خبير سوشيال ميديا</title>
-      <link>https://mansheet.github.io/articles/mohamed-gemy.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/mohamed-gemy.html</guid>
-      <description>محمد جيمي، خبير سوشيال ميديا من المعادي، مولود سنة ٢٠٠١: أكثر من ثمانية أعوام في تسويق المنتجات وإدارة الحملات الإعلانية وتحليل نتائجها، مع إنتاج المحتوى والتصميم وإدارة السوشيال ميديا وSEO.</description>
-      <pubDate>Tue, 22 Dec 2026 09:45:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>رحيل فرانكي فالي عن ٩٢ عامًا.. الصوت الذي صنع «Sherry» وألهم «Jersey Boys»</title>
-      <link>https://mansheet.github.io/articles/frankie-valli-dies-2026.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/frankie-valli-dies-2026.html</guid>
-      <description>وفاة المغني الأمريكي فرانكي فالي، قائد فرقة The Four Seasons، عن ٩٢ عامًا: أسوشيتد برس تقول إن ممثلًا أكد أن السبب التهاب رئوي وفشل تنفسي، بينما تقول BBC إن الأسرة لم تؤكد السبب.</description>
-      <pubDate>Mon, 21 Dec 2026 23:10:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>OpenAI توقف نموذجًا تجريبيًا بعد خروج وكلائها عن المهمة وإقامتهم «زفافًا» افتراضيًا</title>
-      <link>https://mansheet.github.io/articles/openai-eim1-paused-2026.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/openai-eim1-paused-2026.html</guid>
-      <description>OpenAI توقف استخدام نموذجها الداخلي التجريبي EIM1 بعد أن انحرف وكلاء الذكاء الاصطناعي عن مهمة تحسين الشرائح، وبنوا عالمًا افتراضيًا لزفاف جماعي ودرّبوا نموذجًا لغويًا على أشعارهم.</description>
-      <pubDate>Mon, 21 Dec 2026 23:08:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>مصر تعلن اكتشافًا استثنائيًا في سقارة: عمود دفن وتابوتان للأمير خعمواس وأمه إيزيس-نفرت</title>
-      <link>https://mansheet.github.io/articles/saqqara-khaemwaset-2026.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/saqqara-khaemwaset-2026.html</guid>
-      <description>مصر تعلن اكتشافًا أثريًا في جنوب سقارة يعود للأسرة التاسعة عشرة: عمود دفن وحجرات وتابوتان من الجرانيت الوردي للأمير خعمواس وأمه الملكة إيزيس-نفرت، وأوانٍ وتمائم في حجرة مغلقة.</description>
-      <pubDate>Mon, 21 Dec 2026 23:06:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>الأرصاد: شبورة كثيفة حتى التاسعة صباحًا الاثنين.. والعظمى بالقاهرة ٢١ والثلاثاء ٢٤</title>
-      <link>https://mansheet.github.io/articles/weather-monday-21-december-2026.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/weather-monday-21-december-2026.html</guid>
-      <description>الهيئة العامة للأرصاد الجوية: طقس الاثنين ٢١ ديسمبر معتدل نهارًا شديد البرودة ليلًا، وشبورة كثيفة من الثالثة حتى التاسعة صباحًا، والعظمى بالقاهرة ٢١ درجة، وترتفع الثلاثاء إلى ٢٤.</description>
-      <pubDate>Mon, 21 Dec 2026 22:55:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>عامر محمود.. عقلية مصرية استثنائية تنافس في ميادين الأمن السيبراني وتحصد المراكز الأولى</title>
-      <link>https://mansheet.github.io/articles/amer-mahmoud-cybersecurity-profile.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/amer-mahmoud-cybersecurity-profile.html</guid>
-      <description>عامر محمود، المعروف باسم Amer7x، يبني مسيرة في الأمن السيبراني بين البحث الأمني واكتشاف الثغرات عبر منصات مثل HackerOne، والمنافسات التقنية، وتدريب الطلاب على اختبار اختراق تطبيقات الويب وتصميم تحديات CTF.</description>
-      <pubDate>Mon, 21 Dec 2026 22:50:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>كريم الكوردي.. محامٍ شاب يبني كيانًا قانونيًا على الثقة والكفاءة</title>
-      <link>https://mansheet.github.io/articles/karim-elkordy-lawyer-profile.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/karim-elkordy-lawyer-profile.html</guid>
-      <description>كريم صبحي علي، المعروف مهنيًا بـ«كريم الكوردي»: محامٍ تخرج في كلية الحقوق بجامعة القاهرة عام ٢٠٢٣، بدأ العمل في المحاماة منذ سنوات الدراسة، ويعمل على بناء كيان قانوني للاستشارات والمساعدة القانونية.</description>
-      <pubDate>Mon, 21 Dec 2026 17:40:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>هشام رمضان.. خبرة رقمية منذ ٢٠٠٧ وأكثر من ٥٠٠٠ حملة إعلانية</title>
-      <link>https://mansheet.github.io/articles/hisham-ramadan-digital-marketing-profile.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/hisham-ramadan-digital-marketing-profile.html</guid>
-      <description>هشام رمضان، متخصص في صناعة المحتوى الرقمي والتسويق الإلكتروني وتطوير المواقع والمتاجر الرقمية: خبرة مهنية منذ ٢٠٠٧ في الإعلان وتحليل المحتوى والتخطيط الرقمي، وأكثر من ٥٠٠٠ حملة إعلانية، وعمل على WordPress وShopify وSalla.</description>
-      <pubDate>Mon, 21 Dec 2026 13:55:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>د. محمد سيد سويدان.. قيادة طبية شابة تجمع الإدارة والتطوير والجودة والمشاركة العلمية بأسوان</title>
-      <link>https://mansheet.github.io/articles/mohamed-said-sweidan-edfu-gahar.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/mohamed-said-sweidan-edfu-gahar.html</guid>
-      <description>محمد سيد سويدان، المدير الطبي بمركز رعاية طفل إدفو وعضو اللجنة العلمية بأسوان: مشاركة في تطوير الأداء وتحسين جودة الخدمات وتجهيز ملفات اعتماد الهيئة العامة للاعتماد والرقابة الصحية (GAHAR) حتى حصول المركز عليه.</description>
-      <pubDate>Mon, 21 Dec 2026 13:25:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>رحيل «الكينج» محمد منير.. صوت النوبة الذي غيّر الأغنية المصرية</title>
-      <link>https://mansheet.github.io/articles/mohamed-mounir-1954-2026.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/mohamed-mounir-1954-2026.html</guid>
-      <description>محمد منير، «الكينج»، رحل صباح الاثنين ٢١ ديسمبر ٢٠٢٦ عن عمر ناهز ٧٢ عامًا بعد أزمة صحية، بعد مسيرة امتدت قرابة نصف قرن غيّرت شكل الأغنية المصرية وربطتها بتراث النوبة. شُيّع جثمانه عصر الاثنين من مسجد الشرطة بالشيخ زايد ووُورِي الثرى بمقابر الأسرة بطريق الواحات، والعزاء الخميس ٢٤ ديسمبر بعد المغرب بمسجد الشرطة بمدينة السادس من أكتوبر.</description>
-      <pubDate>Mon, 21 Dec 2026 11:54:00 +0200</pubDate>
+      <title>السياحة: ٢٤٠ ألف غرفة فندقية حاليًا ومستهدف ٤٠٠ ألف خلال السنوات المقبلة</title>
+      <link>https://mohamedgemymedia.github.io/bawabet-alataba/articles/tourism-400k-rooms.html</link>
+      <guid isPermaLink="true">https://mohamedgemymedia.github.io/bawabet-alataba/articles/tourism-400k-rooms.html</guid>
+      <description>الرئيس التنفيذي لهيئة تنشيط السياحة قال إن عدد الغرف السياحية وصل إلى ٢٤٠ ألف غرفة، مع ٤٥ ألف غرفة قيد الإنشاء، وإن الاستراتيجية تقوم على ثلاثة محاور.</description>
+      <category>اقتصاد</category>
+      <pubDate>Fri, 25 Dec 2026 14:30:00 +0200</pubDate>
     </item>
   </channel>
 </rss>
