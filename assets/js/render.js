@@ -71,6 +71,12 @@ const thumb = (p) => (!p ? '' : /^https?:/.test(p) || !/\.jpe?g$/i.test(p) ? p :
 const SECTIONS = (site) => (site.sections || []).map((s, i) => ({ ...s, order: i }));
 const sectionOf = (site, slug) => SECTIONS(site).find((s) => s.slug === slug) || { slug, name: slug, order: 99 };
 
+const ORG_REF = (site) => ({ '@type': 'Organization', '@id': abs(site, '') + '#organization', name: site.name, url: abs(site, ''), logo: { '@type': 'ImageObject', url: abs(site, 'img/logo-512.png'), width: 512, height: 512 } });
+const breadcrumbLd = (site, items) => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(site, it.path || '') })),
+});
+
 function fmtNum(n) { return arDigits(String(n || 0)); }
 
 /* ---------------- chrome ---------------- */
@@ -128,7 +134,7 @@ function footer(site, base) {
       <p class="ft-note">${esc(site.name)} منصة تعيد صياغة مواد من مقالات ووكالات ومصادر رسمية بمصادرها المذكورة، وليست جريدة ولا تدّعي أنها مصدر أصلي.</p>
     </div>
     <div><h5>الأقسام</h5><ul>${col(secs.slice(0, 4))}</ul></div>
-    <div><h5>المزيد</h5><ul>${col(secs.slice(4))}<li><a href="${base}breaking.html">جديد</a></li><li><a href="${base}search.html">بحث</a></li></ul></div>
+    <div><h5>المزيد</h5><ul>${col(secs.slice(4))}<li><a href="${base}breaking.html">جديد</a></li><li><a href="${base}archive.html">أرشيف الأخبار</a></li><li><a href="${base}search.html">بحث</a></li></ul></div>
     <div><h5>الموقع</h5><ul><li><a href="${base}about.html">من نحن</a></li><li><a href="${base}policy.html">سياسة النشر والمصادر</a></li><li><a href="${base}privacy.html">سياسة الخصوصية</a></li><li><a href="${base}index.html">الرئيسية</a></li></ul></div>
   </div>
   <div class="wrap"><div class="copy"><span>© ${arDigits(new Date().getFullYear())} ${esc(site.name)} — كل الحقوق محفوظة</span><span>صُنع بحب في القاهرة</span></div></div>
@@ -351,9 +357,22 @@ export function renderSection(site, all, section) {
     : '<div class="empty"><b>مفيش أخبار في القسم ده لسه</b><span>أول ما ينزل خبر في القسم هيظهر هنا.</span></div>'}
   </section>
   </main>`;
+  const secUrl = `sections/${section.slug}.html`;
+  const secDesc = section.description || `آخر أخبار ${section.name} من ${site.name}`;
+  const secLd = {
+    '@context': 'https://schema.org', '@type': 'CollectionPage',
+    name: `${section.name} — ${site.name}`, description: secDesc, url: abs(site, secUrl), inLanguage: 'ar-EG',
+    isPartOf: { '@type': 'WebSite', '@id': abs(site, '') + '#website', name: site.name, url: abs(site, '') },
+    publisher: ORG_REF(site),
+    mainEntity: {
+      '@type': 'ItemList', numberOfItems: articles.length,
+      itemListElement: articles.slice(0, 25).map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(site, articleUrl(a)), name: a.title })),
+    },
+  };
   return shell({
-    site, base: '../', title: `${section.name} — ${site.name}`, desc: section.description || `آخر أخبار ${section.name} من ${site.name}`,
-    canonical: `sections/${section.slug}.html`, active: section.slug, body,
+    site, base: '../', title: `${section.name} — ${site.name}`, desc: secDesc,
+    canonical: secUrl, active: section.slug, body, jsonld: secLd,
+    jsonldExtra: [breadcrumbLd(site, [{ name: 'الرئيسية', path: '' }, { name: section.name, path: secUrl }])],
   });
 }
 
@@ -435,6 +454,12 @@ export function renderArticle(site, all, a) {
     ...(a.person.sameAs ? { sameAs: a.person.sameAs } : {}),
   } : null;
 
+  const crumbsLd = breadcrumbLd(site, [
+    { name: 'الرئيسية', path: '' },
+    { name: section.name, path: `sections/${section.slug}.html` },
+    { name: a.title, path: url },
+  ]);
+
   const faqLd = (a.faq && a.faq.length) ? {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: a.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -476,7 +501,7 @@ export function renderArticle(site, all, a) {
 
   return shell({
     site, base: '../', title: a.seoTitle || `${a.title} — ${site.name}`,
-    desc: a.description || a.lead || '', canonical: url, active: a.section, body, jsonld, jsonldExtra: [personLd, faqLd].filter(Boolean), ogType: 'article',
+    desc: a.description || a.lead || '', canonical: url, active: a.section, body, jsonld, jsonldExtra: [crumbsLd, personLd, faqLd].filter(Boolean), ogType: 'article',
     ogImage: a.ogImage || (a.hero || {}).src,
   });
 }
@@ -599,6 +624,48 @@ export function rfc822(dateStr) {
   return `${dayName}, ${String(+p.day).padStart(2, '0')} ${monthName} ${p.year} ${String(+p.hour % 24).padStart(2, '0')}:${p.minute}:${p.second} ${off}`;
 }
 
+export function renderArchive(site, all) {
+  const articles = norm(all).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const groups = [];
+  for (const a of articles) {
+    const d = String(a.date || '').slice(0, 7);
+    let g = groups.find((x) => x.key === d);
+    if (!g) { g = { key: d, items: [] }; groups.push(g); }
+    g.items.push(a);
+  }
+  const label = (key) => {
+    const [y, m] = key.split('-');
+    return `${MONTHS[(+m || 1) - 1]} ${arDigits(y || '')}`;
+  };
+  const blocks = groups.map((g) => `<section class="sec">
+    <div class="sec-head"><h2 class="sec-title">${esc(label(g.key))}</h2><span class="sec-more">${fmtNum(g.items.length)} خبر</span></div>
+    <div class="archive-list">${g.items.map((a) => `<a class="archive-row reveal" href="${articleUrl(a)}">
+      <time datetime="${esc(a.date)}">${fmtDate(a.date)}</time>
+      <span class="ar-sec">${esc(a.sectionName || '')}</span>
+      <h3>${esc(a.title)}</h3>
+    </a>`).join('')}</div>
+  </section>`).join('');
+  const body = `${ticker(site, articles, '')}<main class="wrap">
+  <div class="pagehead reveal"><h1>أرشيف الأخبار</h1><p>كل ما نشرته ${esc(site.name)} مرتبًا من الأحدث للأقدم — ${fmtNum(articles.length)} خبر ومقال.</p>
+  <div class="chips"><a class="chip on" href="archive.html">كل الأخبار</a>${SECTIONS(site).map((s) => `<a class="chip" href="sections/${s.slug}.html">${esc(s.name)}</a>`).join('')}</div></div>
+  ${blocks || '<div class="empty"><b>الأرشيف فاضي دلوقتي</b><span>أول ما ينزل خبر هيظهر هنا.</span></div>'}
+  </main>`;
+  const archiveLd = {
+    '@context': 'https://schema.org', '@type': 'CollectionPage',
+    name: `أرشيف الأخبار — ${site.name}`, description: `كل أخبار ومقالات ${site.name} مرتبة بالتاريخ.`,
+    url: abs(site, 'archive.html'), inLanguage: 'ar-EG',
+    isPartOf: { '@type': 'WebSite', '@id': abs(site, '') + '#website', name: site.name, url: abs(site, '') },
+    publisher: ORG_REF(site),
+    mainEntity: { '@type': 'ItemList', numberOfItems: articles.length, itemListElement: articles.slice(0, 50).map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(site, articleUrl(a)), name: a.title })) },
+  };
+  return shell({
+    site, base: '', title: `أرشيف الأخبار — ${site.name}`,
+    desc: `كل أخبار ومقالات ${site.name} مرتبة بالتاريخ من الأحدث للأقدم.`,
+    canonical: 'archive.html', active: 'archive', body, jsonld: archiveLd,
+    jsonldExtra: [breadcrumbLd(site, [{ name: 'الرئيسية', path: '' }, { name: 'أرشيف الأخبار', path: 'archive.html' }])],
+  });
+}
+
 export function renderFeedXml(site, all) {
   const list = norm(all)
     .filter((a) => a.published !== false && a.date)
@@ -645,6 +712,7 @@ export function renderSitemap(site, all) {
     url('breaking.html', newest, '0.9', 'hourly'),
     ...SECTIONS(site).map((s) => url(`sections/${s.slug}.html`, (articles.find((a) => a.section === s.slug) || {}).date || newest, '0.8')),
     ...articles.map((a) => url(articleUrl(a), a.updated || a.date, '0.8', 'weekly')),
+    url('archive.html', newest, '0.6', 'daily'),
     url('about.html', newest, '0.3', 'monthly'),
     url('policy.html', newest, '0.3', 'monthly'),
     url('privacy.html', newest, '0.2', 'monthly'),
@@ -677,6 +745,7 @@ export function buildAll(site, all) {
   add('policy.html', renderPolicy(site));
   add('privacy.html', renderPrivacy(site));
   add('404.html', render404(site));
+  add('archive.html', renderArchive(site, articles));
   SECTIONS(site).forEach((s) => add(`sections/${s.slug}.html`, renderSection(site, articles, s)));
   articles.forEach((a) => add(`articles/${a.slug}.html`, renderArticle(site, articles, a)));
   add('feed.xml', renderFeedXml(site, articles));
