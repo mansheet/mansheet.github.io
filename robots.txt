@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://mohamedgemymedia.github.io/bawabet-alataba/sitemap.xml
+Sitemap: https://mansheet.github.io/sitemap.xml
