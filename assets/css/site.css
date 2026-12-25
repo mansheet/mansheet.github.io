@@ -493,3 +493,13 @@ button{font-family:inherit}
 .header.stuck .logo-plate{height:40px}
 .footer .logo-plate{height:44px}
 }
+
+/* ===== أرشيف الأخبار ===== */
+.archive-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.archive-row{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background .18s}
+.archive-row:last-child{border-bottom:0}
+.archive-row:hover{background:#f6f8fc}
+.archive-row time{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.archive-row .ar-sec{font-size:11px;font-weight:800;color:#3f6fff;background:rgba(63,111,255,.1);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.archive-row h3{margin:0;font-size:15px;font-weight:800;line-height:1.45}
+@media(max-width:560px){.archive-row{grid-template-columns:auto 1fr;gap:8px}.archive-row .ar-sec{display:none}.archive-row h3{font-size:14px}}
