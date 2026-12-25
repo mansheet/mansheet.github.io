@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>اقتصاد — مانشيت</title>
+    <link>https://mansheet.github.io/sections/economy.html</link>
+    <atom:link href="https://mansheet.github.io/feeds/economy.xml" rel="self" type="application/rss+xml" />
+    <description>الأسواق والبنوك والاستثمار والطاقة.</description>
+    <language>ar-eg</language>
+    <lastBuildDate>Sun, 20 Dec 2026 14:06:00 +0200</lastBuildDate>
+    <generator>mansheet</generator>
+    <item>
+      <title>نائب وزير المالية: ١٧٨ مليار جنيه احتياجات تمويلية إضافية لتنفيذ مستهدفات الميثاق الوطني للصحة</title>
+      <link>https://mansheet.github.io/articles/finance-ministry-health-financing.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/finance-ministry-health-financing.html</guid>
+      <description>ياسر صبحي: نبحث مع البنك الدولي آليات جديدة لتحفيز مشاركة القطاع الخاص في تطوير الخدمات الطبية، والقطاع الخاص يسهم بنحو ٣٥٪ من خدمات التأمين الصحي الشامل.</description>
+      <category>اقتصاد</category>
+      <pubDate>Sun, 20 Dec 2026 14:06:00 +0200</pubDate>
+    </item>
+    <item>
+      <title>البنك المركزي يثبّت أسعار الفائدة عند ٢٠٪ للإيداع و٢١٪ للإقراض</title>
+      <link>https://mansheet.github.io/articles/central-bank-holds-rates-december-2026.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/central-bank-holds-rates-december-2026.html</guid>
+      <description>لجنة السياسة النقدية أبقت أسعار العائد الأساسية دون تغيير، مع تسارع التضخم السنوي إلى ١٤٫٣٪ في نوفمبر ونمو ٤٫٩٪ في الربع الثالث من ٢٠٢٦.</description>
+      <category>اقتصاد</category>
+      <pubDate>Thu, 17 Dec 2026 15:57:00 +0200</pubDate>
+    </item>
+  </channel>
+</rss>

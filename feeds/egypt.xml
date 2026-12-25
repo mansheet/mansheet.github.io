@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>أخبار مصر — مانشيت</title>
+    <link>https://mansheet.github.io/sections/egypt.html</link>
+    <atom:link href="https://mansheet.github.io/feeds/egypt.xml" rel="self" type="application/rss+xml" />
+    <description>كل ما يخص مصر: قرارات الحكومة، التعليم، النقل، والخدمات.</description>
+    <language>ar-eg</language>
+    <lastBuildDate>Mon, 21 Dec 2026 22:55:00 +0200</lastBuildDate>
+    <generator>mansheet</generator>
+    <item>
+      <title>الأرصاد: شبورة كثيفة حتى التاسعة صباحًا الاثنين.. والعظمى بالقاهرة ٢١ والثلاثاء ٢٤</title>
+      <link>https://mansheet.github.io/articles/weather-monday-21-december-2026.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/weather-monday-21-december-2026.html</guid>
+      <description>الهيئة العامة للأرصاد الجوية: طقس الاثنين ٢١ ديسمبر معتدل نهارًا شديد البرودة ليلًا، وشبورة كثيفة من الثالثة حتى التاسعة صباحًا، والعظمى بالقاهرة ٢١ درجة، وترتفع الثلاثاء إلى ٢٤.</description>
+      <category>أخبار مصر</category>
+      <pubDate>Mon, 21 Dec 2026 22:55:00 +0200</pubDate>
+    </item>
+    <item>
+      <title>الأرصاد: الثلاثاء ٢٢ ديسمبر معتدل نهارًا وشديد البرودة ليلًا.. والعظمى بالقاهرة ٢٤ درجة</title>
+      <link>https://mansheet.github.io/articles/weather-tuesday-22-december-2026.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/weather-tuesday-22-december-2026.html</guid>
+      <description>الهيئة العامة للأرصاد الجوية: طقس الثلاثاء ٢٢ ديسمبر معتدل إلى دافئ نهارًا وشديد البرودة ليلًا، وشبورة كثيفة من الثالثة حتى التاسعة صباحًا، والعظمى بالقاهرة ٢٤ درجة، وذروة الارتفاع الأربعاء والخميس عند ٢٥.</description>
+      <category>أخبار مصر</category>
+      <pubDate>Mon, 21 Dec 2026 02:45:00 +0200</pubDate>
+    </item>
+    <item>
+      <title>السيسي يطلق الاستراتيجية الوطنية الثانية لحقوق الإنسان ٢٠٢٧–٢٠٣١</title>
+      <link>https://mansheet.github.io/articles/sisi-second-human-rights-strategy.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/sisi-second-human-rights-strategy.html</guid>
+      <description>الرئيس عبد الفتاح السيسي يعلن إطلاق الاستراتيجية الوطنية الثانية لحقوق الإنسان، ويؤكد أن المواطن يبقى أولوية الدولة، ويوجه حزمة تكليفات لسرعة تنفيذ أهدافها.</description>
+      <category>أخبار مصر</category>
+      <pubDate>Sun, 20 Dec 2026 22:44:00 +0200</pubDate>
+    </item>
+    <item>
+      <title>الحكومة تعرض «البرنامج الوطني للتحول الاقتصادي» في مؤتمر بجامعة القاهرة ٢٤ ديسمبر</title>
+      <link>https://mansheet.github.io/articles/economic-transformation-program-conference-dec-24.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/economic-transformation-program-conference-dec-24.html</guid>
+      <description>مجلس الوزراء: المقترحات الواردة عبر «منتدى مصر ٢٠٢٦» تُدرس قبل الإعلان النهائي، والمؤتمر يعرض البرنامج على المواطنين بعد إضافة ملاحظاتهم على «نسخة المواطن».</description>
+      <category>أخبار مصر</category>
+      <pubDate>Wed, 09 Dec 2026 13:19:00 +0200</pubDate>
+    </item>
+  </channel>
+</rss>
