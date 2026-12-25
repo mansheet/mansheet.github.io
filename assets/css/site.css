@@ -1,5 +1,5 @@
 /* ===== «مانشيت» — site styles (built on the approved mockup) ===== */
-@import url('fonts/fonts.css');
+@import url('../fonts/fonts.css');
 
 :root{
   --ink:#0d1424;
