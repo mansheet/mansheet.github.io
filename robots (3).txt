@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mansheet.github.io/sitemap.xml
