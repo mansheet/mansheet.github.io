@@ -245,11 +245,11 @@
     "updated": "2026-12-22T09:45:00+02:00",
     "author": "إعداد مانشيت",
     "hero": {
-      "src": "img/mohamed-gemy-1.jpg",
-      "alt": "محمد جيمي — خبير سوشيال ميديا",
-      "caption": "محمد جيمي — خبير سوشيال ميديا"
+      "src": "img/mohamed-gemy-hero-2.jpg",
+      "alt": "محمد جيمي — صورة شخصية",
+      "caption": "محمد جيمي — صورة خاصة"
     },
-    "ogImage": "img/mohamed-gemy-og.jpg",
+    "ogImage": "img/mohamed-gemy-og-2.jpg",
     "breaking": false,
     "featured": false,
     "views": 0,
@@ -297,7 +297,13 @@
         "إنتاج الفيديو",
         "التصميم الجرافيكي"
       ],
-      "image": "img/mohamed-gemy-1.jpg"
+      "image": "img/mohamed-gemy-1.jpg",
+      "birthDate": "2001",
+      "sameAs": [
+        "https://mohamedgemymedia.github.io/",
+        "https://youtube.com/@AlamBogy",
+        "https://tiktok.com/@alambogy_"
+      ]
     }
   },
   {
