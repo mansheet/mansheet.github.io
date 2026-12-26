@@ -6,8 +6,15 @@
     <atom:link href="https://mansheet.github.io/feeds/provinces.xml" rel="self" type="application/rss+xml" />
     <description>أخبار المحافظات والمدن والمشروعات المحلية.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Fri, 25 Dec 2026 14:05:41 +0200</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 15:39:28 +0200</lastBuildDate>
     <generator>mansheet</generator>
-
+    <item>
+      <title>عبدالرحمن أحمد «فله».. موهبة من القناطر الخيرية تحلم بكتابة اسمها في سماء كرة القدم</title>
+      <link>https://mansheet.github.io/articles/abdelrahman-ahmed-fola-football-talent.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/abdelrahman-ahmed-fola-football-talent.html</guid>
+      <description>عبدالرحمن أحمد «فله»: موهبة كرة قدم من مركز القناطر الخيرية بمحافظة القليوبية، مواليد 2001، يجيد اللعب بقدمه اليسرى في مركز الظهير الأيسر والجناح الأيمن ويحلم بالوصول للملاعب الكبيرة.</description>
+      <category>محافظات</category>
+      <pubDate>Sat, 26 Dec 2026 15:39:28 +0200</pubDate>
+    </item>
   </channel>
 </rss>
