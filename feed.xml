@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>منصة عربية متابعة للخليج والعالم: أخبار سياسية واقتصادية بمصادرها الرسمية، مع بروفايلات وقصص من مصر.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Sun, 27 Dec 2026 23:10:00 +0200</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 23:31:00 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>أسعار الذهب في مصر اليوم.. عيار 21 يسجل 5630 جنيهًا</title>
+      <link>https://mansheet.github.io/articles/gold-prices-egypt-27-dec-2026.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/gold-prices-egypt-27-dec-2026.html</guid>
+      <description>أسعار الذهب في مصر اليوم الأحد 27 ديسمبر 2026: عيار 24 بـ6434 جنيهًا وعيار 21 بـ5630 جنيهًا والجنيه الذهب بـ45040 جنيهًا.</description>
+      <category>اقتصاد</category>
+      <pubDate>Sun, 27 Dec 2026 23:31:00 +0200</pubDate>
+    </item>
     <item>
       <title>اكاديمية الأصيل</title>
       <link>https://mansheet.github.io/articles/alaseel-academy-profile.html</link>
@@ -159,14 +167,6 @@
       <description>الهيئة العامة للأرصاد الجوية: طقس الاثنين ٢١ ديسمبر معتدل نهارًا شديد البرودة ليلًا، وشبورة كثيفة من الثالثة حتى التاسعة صباحًا، والعظمى بالقاهرة ٢١ درجة، وترتفع الثلاثاء إلى ٢٤.</description>
       <category>أخبار مصر</category>
       <pubDate>Mon, 21 Dec 2026 22:55:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>عامر محمود.. عقلية مصرية استثنائية تنافس في ميادين الأمن السيبراني وتحصد المراكز الأولى</title>
-      <link>https://mansheet.github.io/articles/amer-mahmoud-cybersecurity-profile.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/amer-mahmoud-cybersecurity-profile.html</guid>
-      <description>عامر محمود، المعروف باسم Amer7x، يبني مسيرة في الأمن السيبراني بين البحث الأمني واكتشاف الثغرات عبر منصات مثل HackerOne، والمنافسات التقنية، وتدريب الطلاب على اختبار اختراق تطبيقات الويب وتصميم تحديات CTF.</description>
-      <category>مشاهير</category>
-      <pubDate>Mon, 21 Dec 2026 22:50:00 +0200</pubDate>
     </item>
   </channel>
 </rss>
