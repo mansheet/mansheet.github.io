@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feeds/economy.xml" rel="self" type="application/rss+xml" />
     <description>الأسواق والبنوك والاستثمار والطاقة.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Sun, 20 Dec 2026 14:06:00 +0200</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 23:10:00 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>اكاديمية الأصيل</title>
+      <link>https://mansheet.github.io/articles/alaseel-academy-profile.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/alaseel-academy-profile.html</guid>
+      <description>اكاديمية الأصيل للكورسات والخدمات والاستشارات</description>
+      <category>اقتصاد</category>
+      <pubDate>Sun, 27 Dec 2026 23:10:00 +0200</pubDate>
+    </item>
     <item>
       <title>نائب وزير المالية: ١٧٨ مليار جنيه احتياجات تمويلية إضافية لتنفيذ مستهدفات الميثاق الوطني للصحة</title>
       <link>https://mansheet.github.io/articles/finance-ministry-health-financing.html</link>
