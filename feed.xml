@@ -6,8 +6,24 @@
     <atom:link href="https://mansheet.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>منصة عربية مستقلة: بروفايلات وقصص وأخبار بمصادرها من مصر والعالم والمحافظات والاقتصاد والصحة والفن والمشاهير.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Sat, 26 Dec 2026 15:39:28 +0200</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 09:40:12 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>الدفاع المدني السعودي: وفاة امرأتين وإصابة 24 شخصاً بشظايا اعتراض صاروخ بالرياض</title>
+      <link>https://mansheet.github.io/articles/riyadh-missile-shrapnel-casualties.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/riyadh-missile-shrapnel-casualties.html</guid>
+      <description>الدفاع المدني السعودي أعلن وفاة امرأتين وإصابة 24 شخصاً جراء سقوط شظايا اعتراض صاروخ كروز أطلقته ميليشيا الحوثي باتجاه الرياض، مع أضرار مادية محدودة.</description>
+      <category>حول العالم</category>
+      <pubDate>Sun, 27 Dec 2026 09:40:12 +0200</pubDate>
+    </item>
+    <item>
+      <title>الكويت تدين «بأشد العبارات» هجمات مسيّرات أُطلقت من أراضي العراق</title>
+      <link>https://mansheet.github.io/articles/kuwait-condemns-drone-attacks-from-iraq.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/kuwait-condemns-drone-attacks-from-iraq.html</guid>
+      <description>الخارجية الكويتية أدانت بأشد العبارات هجمات مسيّرات أطلقتها فصائل وميليشيات من الأراضي العراقية، واعتبرتها انتهاكاً صارخاً لسيادتها ومخالفة للميثاق ومجلس الأمن، وطالبت بغداد بمنع استخدام أراضيها.</description>
+      <category>حول العالم</category>
+      <pubDate>Sun, 27 Dec 2026 09:27:12 +0200</pubDate>
+    </item>
     <item>
       <title>عبدالرحمن أحمد «فله».. موهبة من القناطر الخيرية تحلم بكتابة اسمها في سماء كرة القدم</title>
       <link>https://mansheet.github.io/articles/abdelrahman-ahmed-fola-football-talent.html</link>
@@ -151,22 +167,6 @@
       <description>كريم صبحي علي، المعروف مهنيًا بـ«كريم الكوردي»: محامٍ تخرج في كلية الحقوق بجامعة القاهرة عام ٢٠٢٣، بدأ العمل في المحاماة منذ سنوات الدراسة، ويعمل على بناء كيان قانوني للاستشارات والمساعدة القانونية.</description>
       <category>مشاهير</category>
       <pubDate>Mon, 21 Dec 2026 17:40:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>هشام رمضان.. خبرة رقمية منذ ٢٠٠٧ وأكثر من ٥٠٠٠ حملة إعلانية</title>
-      <link>https://mansheet.github.io/articles/hisham-ramadan-digital-marketing-profile.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/hisham-ramadan-digital-marketing-profile.html</guid>
-      <description>هشام رمضان، متخصص في صناعة المحتوى الرقمي والتسويق الإلكتروني وتطوير المواقع والمتاجر الرقمية: خبرة مهنية منذ ٢٠٠٧ في الإعلان وتحليل المحتوى والتخطيط الرقمي، وأكثر من ٥٠٠٠ حملة إعلانية، وعمل على WordPress وShopify وSalla.</description>
-      <category>مشاهير</category>
-      <pubDate>Mon, 21 Dec 2026 13:55:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>د. محمد سيد سويدان.. قيادة طبية شابة تجمع الإدارة والتطوير والجودة والمشاركة العلمية بأسوان</title>
-      <link>https://mansheet.github.io/articles/mohamed-said-sweidan-edfu-gahar.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/mohamed-said-sweidan-edfu-gahar.html</guid>
-      <description>محمد سيد سويدان، المدير الطبي بمركز رعاية طفل إدفو وعضو اللجنة العلمية بأسوان: مشاركة في تطوير الأداء وتحسين جودة الخدمات وتجهيز ملفات اعتماد الهيئة العامة للاعتماد والرقابة الصحية (GAHAR) حتى حصول المركز عليه.</description>
-      <category>صحة</category>
-      <pubDate>Mon, 21 Dec 2026 13:25:00 +0200</pubDate>
     </item>
   </channel>
 </rss>
