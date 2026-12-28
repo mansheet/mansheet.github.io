@@ -1053,23 +1053,6 @@
   ]
  },
  {
-  "id": "a-news-20261228-11",
-  "slug": "news-20261228-11",
-  "section": "egypt",
-  "title": "اختبار الفهرسة التلقائية — سيتم حذفه",
-  "seoTitle": "اختبار الفهرسة التلقائية — سيتم حذفه",
-  "description": "مقال اختبار للتحقق من الفهرسة التلقائية.",
-  "lead": "هذا نص اختبار قصير للتأكد من أن النشر التلقائي يعمل من اللوحة إلى الموقع مباشرة.",
-  "body": "هذا نص اختبار قصير للتأكد من أن النشر التلقائي يعمل من اللوحة إلى الموقع مباشرة.\n\nوهو ليس خبراً حقيقياً وسيتم حذفه بعد الاختبار.\n\n## المصادر\n\n- [اختبار](https://example.com/)",
-  "date": "2026-12-28T09:41:08+02:00",
-  "updated": "2026-12-28T09:41:08+02:00",
-  "author": "zz_test_editor",
-  "breaking": false,
-  "featured": false,
-  "views": 0,
-  "tags": []
- },
- {
   "id": "a-saudi-coalition-intercepts-drones-west-kingdom-27-dec-2026",
   "slug": "saudi-coalition-intercepts-drones-west-kingdom-27-dec-2026",
   "section": "egypt",
