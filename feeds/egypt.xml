@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feeds/egypt.xml" rel="self" type="application/rss+xml" />
     <description>كل ما يخص مصر: قرارات الحكومة، التعليم، النقل، والخدمات.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Mon, 28 Dec 2026 16:32:23 +0200</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 19:45:52 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>كتاب دليل النجاة</title>
+      <link>https://mansheet.github.io/articles/news-20261228-25.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/news-20261228-25.html</guid>
+      <description>كتاب دليل النجاة | خطتك العملية لحماية أسرتك والاستعداد للطوارئ والأزمات (إصدار خاص لأهل الخليج)</description>
+      <category>أخبار مصر</category>
+      <pubDate>Mon, 28 Dec 2026 19:45:52 +0200</pubDate>
+    </item>
     <item>
       <title>فوز الفيلم المصري «فرصة أخيرة – Last Chance» بجائزة الجمهور في مهرجان Konstloop بمدينة مالمو السويدية، وإنجاز جديد للمصور المصري اسلام محمود مصطفى الشهير باسلام تيتو.</title>
       <link>https://mansheet.github.io/articles/news-20261228-20.html</link>
