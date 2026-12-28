@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feeds/egypt.xml" rel="self" type="application/rss+xml" />
     <description>كل ما يخص مصر: قرارات الحكومة، التعليم، النقل، والخدمات.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Mon, 21 Dec 2026 22:55:00 +0200</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:41:08 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>اختبار الفهرسة التلقائية — سيتم حذفه</title>
+      <link>https://mansheet.github.io/articles/news-20261228-11.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/news-20261228-11.html</guid>
+      <description>مقال اختبار للتحقق من الفهرسة التلقائية.</description>
+      <category>أخبار مصر</category>
+      <pubDate>Mon, 28 Dec 2026 09:41:08 +0200</pubDate>
+    </item>
     <item>
       <title>الأرصاد: شبورة كثيفة حتى التاسعة صباحًا الاثنين.. والعظمى بالقاهرة ٢١ والثلاثاء ٢٤</title>
       <link>https://mansheet.github.io/articles/weather-monday-21-december-2026.html</link>
