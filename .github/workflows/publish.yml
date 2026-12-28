@@ -42,11 +42,11 @@ jobs:
         run: node tools/apply_article.mjs /tmp/article.json
 
       - name: Build the site
-        if: env.skip != '1'
+        if: env.skip != '1' || github.event_name == 'workflow_dispatch'
         run: node tools/build.mjs
 
       - name: Commit and push
-        if: env.skip != '1'
+        if: env.skip != '1' || github.event_name == 'workflow_dispatch'
         id: commit
         run: |
           git config user.name "news-bot"
