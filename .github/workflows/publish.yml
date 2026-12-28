@@ -54,7 +54,14 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "no changes"; echo "changed=0" >> $GITHUB_ENV; exit 0; fi
           git commit -m "publish: article ${{ github.event.client_payload.id }}"
-          git push
+          ok=0
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main >/dev/null 2>&1 || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; ok=1; break; fi
+            echo "push attempt $i rejected, retrying"
+            sleep $((i * 5))
+          done
+          if [ "$ok" != "1" ]; then echo "::error::git push failed after 5 attempts"; exit 1; fi
           echo "changed=1" >> $GITHUB_ENV
 
       - name: Wait for Pages, submit to IndexNow and report back
@@ -95,7 +102,9 @@ jobs:
           ARTICLE_ID: ${{ github.event.client_payload.id }}
           ARTICLE_TOKEN: ${{ github.event.client_payload.token }}
           WORKER: https://news-user.mpnfcp.workers.dev
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          echo "::error::publish failed - see $RUN_URL"
           curl -sS -X POST "$WORKER/api/agent/published" \
             -H 'content-type: application/json' \
-            -d "{\"id\":${ARTICLE_ID},\"token\":\"${ARTICLE_TOKEN}\",\"status\":\"failed\",\"note\":\"فشل النشر التلقائي — راجع Actions\"}" || true
+            -d "{\"id\":${ARTICLE_ID},\"token\":\"${ARTICLE_TOKEN}\",\"status\":\"failed\",\"note\":\"فشل النشر التلقائي — التفاصيل في Actions: ${RUN_URL}\"}" || true
