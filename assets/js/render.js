@@ -217,8 +217,13 @@ ${footer(site, base)}
 }
 
 /* ---------------- cards ---------------- */
-function metaRow(a, extra = '') {
-  return `<div class="meta">${a.breaking ? '<span class="live">جديد</span><span class="sep"></span>' : ''}<time datetime="${esc(a.date)}" data-rel="${esc(a.date)}">${relText(a.date)}</time>${extra}</div>`;
+function metaRow(a, extra = '') {  return `<div class="meta">${a.breaking ? '<span class="live">جديد</span><span class="sep"></span>' : ''}<time datetime="${esc(a.date)}" data-rel="${esc(a.date)}">${relText(a.date)}</time>${extra}</div>`;
+}
+
+/* a plain-text line of profile links: the anchor text is the person's own name, which is what a search for that name should land on */
+function peopleLine(list, base) {
+  if (!list || !list.length) return '';
+  return `<div class="people-line reveal"><span>شخصيات:</span>${list.map((a) => `<a href="${base}${articleUrl(a)}">${esc((a.person && a.person.name) || a.title)}</a>`).join('')}</div>`;
 }
 
 function card(a, base, { cls = '', d = '', hero = false, showDesc = true } = {}) {
@@ -351,7 +356,7 @@ export function renderHome(site, all) {
     <div class="hero-side${side.length === 1 ? ' solo' : ''}">${side.map((a, i) => sideCard(a, '', `d${i + 1}`)).join('')}</div>
   </section>`;
 
-  const body = `${ticker(site, articles, '')}<main class="wrap">${heroHtml}${blocks}${join}</main>`;
+  const body = `${ticker(site, articles, '')}<main class="wrap">${heroHtml}${peopleLine(articles.filter((a) => a.person).slice(0, 6), '')}${blocks}${join}</main>`;
 
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: abs(site, ''),
@@ -377,6 +382,7 @@ export function renderSection(site, all, section) {
   const body = `${ticker(site, norm(all), '../')}<main class="wrap">
   <div class="pagehead reveal"><h1>${esc(section.name)}</h1><p>${esc(section.description || `كل أخبار ${section.name} من ${site.name}.`)}</p>
   <div class="chips">${SECTIONS(site).map((s) => `<a class="chip${s.slug === section.slug ? ' on' : ''}" href="${s.slug}.html">${esc(s.name)}</a>`).join('')}</div></div>
+  ${peopleLine(articles.filter((a) => a.person).slice(0, 8), '../')}
   <section class="sec"><div class="sec-head"><h2 class="sec-title">${fmtNum(articles.length)} خبر</h2></div>
   ${articles.length ? `<div class="${articles.length >= 3 ? 'grid3' : articles.length === 2 ? 'grid2' : 'grid1'}" id="grid">${cards}</div>`
     : '<div class="empty"><b>مفيش أخبار في القسم ده لسه</b><span>أول ما ينزل خبر في القسم هيظهر هنا.</span></div>'}
@@ -472,11 +478,13 @@ export function renderArticle(site, all, a) {
     name: a.person.name,
     ...(a.person.alternateName ? { alternateName: a.person.alternateName } : {}),
     ...(a.person.jobTitle ? { jobTitle: a.person.jobTitle } : {}),
+    ...(a.person.description ? { description: a.person.description } : {}),
     ...(a.person.worksFor ? { worksFor: a.person.worksFor } : {}),
     ...(a.person.knowsAbout ? { knowsAbout: a.person.knowsAbout } : {}),
     ...(a.person.birthDate ? { birthDate: a.person.birthDate } : {}),
     image: a.person.image ? abs(site, a.person.image) : abs(site, (a.hero || {}).src || 'img/logo-512.png'),
     url: abs(site, url),
+    subjectOf: { '@type': 'NewsArticle', '@id': abs(site, url) },
     ...(a.person.sameAs ? { sameAs: a.person.sameAs } : {}),
   } : null;
 
