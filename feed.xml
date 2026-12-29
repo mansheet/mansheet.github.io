@@ -6,8 +6,17 @@
     <atom:link href="https://mansheet.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>منصة عربية متابعة للخليج والعالم: أخبار سياسية واقتصادية بمصادرها الرسمية، مع بروفايلات وقصص من مصر.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Tue, 29 Dec 2026 11:40:31 +0200</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 15:31:17 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>يستعد الكاتب السوداني الشفيع بله | Elshafie Balla لإصدار روايته الجديدة «رسائل إلى الوطن»</title>
+      <link>https://mansheet.github.io/articles/news-20261229-36.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/news-20261229-36.html</guid>
+      <description>يستعد الكاتب السوداني الشفيع بله | Elshafie Balla لإصدار روايته الجديدة «رسائل إلى الوطن»، وهي عمل أدبي يحمل بين صفحاته رسائل إنسانية ووطنية، تحكي عن الإنسان، والحنين، والوجع، والأمل، وعلاقته بوطنه.
+ر</description>
+      <category>أخبار مصر</category>
+      <pubDate>Tue, 29 Dec 2026 15:31:17 +0200</pubDate>
+    </item>
     <item>
       <title>من هو المهندس خالد عيسى (Khalid Eissa)؟</title>
       <link>https://mansheet.github.io/articles/news-20261229-35.html</link>
@@ -159,14 +168,6 @@
       <description>وزارة الخارجية القطرية أدانت استهداف ناقلة الغاز الطبيعي المسال «الشمال» أثناء إبحارها في الخليج العربي، واعتبرته عملًا عدائيًا وانتهاكًا للقانون الدولي.</description>
       <category>حول العالم</category>
       <pubDate>Thu, 24 Dec 2026 14:25:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>الكويت: أمير البلاد يستقبل ملك الأردن في زيارة أخوية</title>
-      <link>https://mansheet.github.io/articles/kuwait-jordan-visit.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/kuwait-jordan-visit.html</guid>
-      <description>أمير الكويت الشيخ مشعل الأحمد الجابر الصباح استقبل الملك عبد الله الثاني في قصر بيان، وبحثا تعزيز التعاون الثنائي وآخر المستجدات الإقليمية والدولية.</description>
-      <category>حول العالم</category>
-      <pubDate>Thu, 24 Dec 2026 14:20:00 +0200</pubDate>
     </item>
   </channel>
 </rss>
