@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>منصة عربية متابعة للخليج والعالم: أخبار سياسية واقتصادية بمصادرها الرسمية، مع بروفايلات وقصص من مصر.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Mon, 28 Dec 2026 19:45:52 +0200</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:33:59 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>استهداف ناقلتين في مضيق هرمز وإصابة أحد أفراد طاقم إحداهما</title>
+      <link>https://mansheet.github.io/articles/hormuz-two-tankers-hit-29-dec-2026.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/hormuz-two-tankers-hit-29-dec-2026.html</guid>
+      <description>هيئة عمليات التجارة البحرية البريطانية قالت إن الناقلتين أصيبتا بمقذوفين مجهولين قرب كمزار وخصب، وإن إحداهما واصلت رحلتها.</description>
+      <category>حول العالم</category>
+      <pubDate>Tue, 29 Dec 2026 09:33:59 +0200</pubDate>
+    </item>
     <item>
       <title>كتاب دليل النجاة</title>
       <link>https://mansheet.github.io/articles/news-20261228-25.html</link>
@@ -159,14 +167,6 @@
       <description>الشفيع بله كاتب وصانع محتوى سوداني، وُلد في 2 نوفمبر 2002، ويقيم في العاصمة الخرطوم. يهتم بالكتابة الأدبية والصحفية وصناعة المحتوى الرقمي، ويُعنى بتناول القضايا الإنسانية والاجتماعية والثقافية، مع اهتمام خاص بالهوية السودانية والمجتمع.</description>
       <category>مشاهير</category>
       <pubDate>Wed, 23 Dec 2026 18:32:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>عبدالرحمن أبو السعود.. خبير تقني في استعادة الحسابات الإلكترونية وحلول المشكلات الرقمية ومكافحة الابتزاز الإلكتروني</title>
-      <link>https://mansheet.github.io/articles/abdelrahman-abosaud-tech-expert.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/abdelrahman-abosaud-tech-expert.html</guid>
-      <description>في ظل التطور المتسارع للعالم الرقمي، أصبحت المشكلات التقنية التي تواجه المستخدمين على منصات التواصل الاجتماعي والتطبيقات الإلكترونية من أبرز التحديات التي تتطلب خبرة ومعرفة تقنية متخصصة.</description>
-      <category>مشاهير</category>
-      <pubDate>Wed, 23 Dec 2026 11:10:00 +0200</pubDate>
     </item>
   </channel>
 </rss>

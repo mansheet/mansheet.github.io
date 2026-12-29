@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feeds/world.xml" rel="self" type="application/rss+xml" />
     <description>أهم الأخبار الدولية والتحليلات من كل القارات.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Sun, 27 Dec 2026 09:40:12 +0200</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:33:59 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>استهداف ناقلتين في مضيق هرمز وإصابة أحد أفراد طاقم إحداهما</title>
+      <link>https://mansheet.github.io/articles/hormuz-two-tankers-hit-29-dec-2026.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/hormuz-two-tankers-hit-29-dec-2026.html</guid>
+      <description>هيئة عمليات التجارة البحرية البريطانية قالت إن الناقلتين أصيبتا بمقذوفين مجهولين قرب كمزار وخصب، وإن إحداهما واصلت رحلتها.</description>
+      <category>حول العالم</category>
+      <pubDate>Tue, 29 Dec 2026 09:33:59 +0200</pubDate>
+    </item>
     <item>
       <title>الدفاع المدني السعودي: وفاة امرأتين وإصابة 24 شخصاً بشظايا اعتراض صاروخ بالرياض</title>
       <link>https://mansheet.github.io/articles/riyadh-missile-shrapnel-casualties.html</link>
