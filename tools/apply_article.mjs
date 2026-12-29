@@ -43,8 +43,8 @@ const entry = {
   slug,
   section: row.section || 'egypt',
   title: row.title,
-  seoTitle: row.title,
-  description: (row.dek || paras[0] || '').slice(0, 200),
+  seoTitle: (prev && prev.seoTitle) || row.title,
+  description: (row.dek || (prev && prev.description) || paras[0] || '').slice(0, 200),
   lead: (paras[0] || '').slice(0, 240),
   body,
   date: prev && prev.date ? prev.date : cairo,
@@ -54,8 +54,9 @@ const entry = {
   featured: false,
   views: prev && prev.views ? prev.views : 0,
   tags: prev && prev.tags ? prev.tags : [],
+  ...(prev && prev.person ? { person: prev.person } : {}),
 };
-if (row.image) entry.hero = { src: row.image, alt: row.title, caption: '' };
+if (row.image) entry.hero = { src: row.image, alt: (prev && prev.hero && prev.hero.src === row.image && prev.hero.alt) || row.title, caption: (prev && prev.hero && prev.hero.caption) || '' };
 if (inline.length) entry.inline = inline;
 
 if (idx > -1) articles[idx] = entry; else articles.push(entry);
