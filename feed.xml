@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>منصة عربية متابعة للخليج والعالم: أخبار سياسية واقتصادية بمصادرها الرسمية، مع بروفايلات وقصص من مصر.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Tue, 29 Dec 2026 09:47:57 +0200</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 11:40:31 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>من هو المهندس خالد عيسى (Khalid Eissa)؟</title>
+      <link>https://mansheet.github.io/articles/news-20261229-35.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/news-20261229-35.html</guid>
+      <description>من هو المهندس خالد عيسى (Khalid Eissa)؟</description>
+      <category>أخبار مصر</category>
+      <pubDate>Tue, 29 Dec 2026 11:40:31 +0200</pubDate>
+    </item>
     <item>
       <title>برنت يرتفع إلى 90.56 دولار للبرميل في التعاملات الآسيوية</title>
       <link>https://mansheet.github.io/articles/brent-oil-90-dollars-29-dec-2026.html</link>
@@ -159,14 +167,6 @@
       <description>أمير الكويت الشيخ مشعل الأحمد الجابر الصباح استقبل الملك عبد الله الثاني في قصر بيان، وبحثا تعزيز التعاون الثنائي وآخر المستجدات الإقليمية والدولية.</description>
       <category>حول العالم</category>
       <pubDate>Thu, 24 Dec 2026 14:20:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>السعودية: توسيع غابات المانجروف على سواحل جازان بأكثر من ٣ ملايين شجرة</title>
-      <link>https://mansheet.github.io/articles/jazan-mangroves-expansion.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/jazan-mangroves-expansion.html</guid>
-      <description>المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر يعمل على توسيع استزراع المانجروف على الشريط الساحلي لجازان بأكثر من ٣ ملايين شجرة.</description>
-      <category>حول العالم</category>
-      <pubDate>Thu, 24 Dec 2026 11:40:00 +0200</pubDate>
     </item>
   </channel>
 </rss>
