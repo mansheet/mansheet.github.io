@@ -157,6 +157,10 @@ img.ph{object-fit:contain;padding:16%;box-sizing:border-box;background:var(--gra
 .row-item img.ph{padding:8px}
 .side-item img.ph{padding:6px}
 .tl-item img.ph{padding:18px}
+.people-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 4px;font-size:13px;color:var(--muted)}
+.people-line span{font-weight:800;color:var(--ink)}
+.people-line a{background:#fff;border:1px solid rgba(13,20,36,.08);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink);box-shadow:var(--shadow-sm)}
+.people-line a:hover{background:var(--grad-soft);border-color:transparent}
 .card:hover .thumb img{transform:scale(1.07)}
 .badge{
   position:absolute;top:14px;inset-inline-start:14px;padding:6px 13px;border-radius:999px;
