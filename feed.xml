@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>منصة عربية متابعة للخليج والعالم: أخبار سياسية واقتصادية بمصادرها الرسمية، مع بروفايلات وقصص من مصر.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Tue, 29 Dec 2026 19:05:34 +0200</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:40:07 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>أمير الكويت يتسلم دعوة من خادم الحرمين للقمة الخليجية في الرياض 7 يناير</title>
+      <link>https://mansheet.github.io/articles/gcc-summit-invitation-kuwait-emir-29-dec-2026.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/gcc-summit-invitation-kuwait-emir-29-dec-2026.html</guid>
+      <description>الرسالة سلمها سفير السعودية لدى الكويت في قصر بيان، والدعوة لاجتماع الدورة السابعة والأربعين للمجلس الأعلى لمجلس التعاون.</description>
+      <category>حول العالم</category>
+      <pubDate>Wed, 30 Dec 2026 09:40:07 +0200</pubDate>
+    </item>
     <item>
       <title>إسلام الكحكاني &quot;أفندينا&quot; — الشخص الوحيد الذي يمكنه إغراق السمك في الماء</title>
       <link>https://mansheet.github.io/articles/islam-elkahkany-afandina-29-dec-2026.html</link>
@@ -160,14 +168,6 @@
       <description>وزارة الحج والعمرة السعودية أعلنت إطلاق تسجيل بيانات الراغبين في الحج من داخل المملكة لموسم ١٤٤٨هـ عبر تطبيق «نسك» على مرحلتين، الثانية لحجز الباقات بدءًا من ٣٠ ديسمبر.</description>
       <category>حول العالم</category>
       <pubDate>Fri, 25 Dec 2026 09:58:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>مصر ترحب بإعلان ترامب هدنة مؤقتة بين روسيا وأوكرانيا</title>
-      <link>https://mansheet.github.io/articles/egypt-welcomes-ukraine-truce.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/egypt-welcomes-ukraine-truce.html</guid>
-      <description>وزارة الخارجية المصرية أعربت عن ترحيبها بإعلان الرئيس الأمريكي دونالد ترامب التوصل إلى هدنة مؤقتة بين روسيا وأوكرانيا، وأملها أن تكون أساسًا لتسوية سياسية شاملة.</description>
-      <category>حول العالم</category>
-      <pubDate>Fri, 25 Dec 2026 09:55:00 +0200</pubDate>
     </item>
   </channel>
 </rss>
