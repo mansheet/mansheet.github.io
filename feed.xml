@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>منصة عربية متابعة للخليج والعالم: أخبار سياسية واقتصادية بمصادرها الرسمية، مع بروفايلات وقصص من مصر.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Wed, 30 Dec 2026 09:41:01 +0200</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:42:01 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>الاتحاد الأوروبي: قلق بالغ من تحذيرات أوكرانية بهجوم روسي واسع</title>
+      <link>https://mansheet.github.io/articles/eu-concern-ukraine-russian-offensive-warning-29-dec-2026.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/eu-concern-ukraine-russian-offensive-warning-29-dec-2026.html</guid>
+      <description>متحدث باسم الاتحاد يقول إن الدعوات إلى وقف إطلاق النار في نهاية العام كان يجب أن تكون نقطة انطلاق لخفض التصعيد، ويتهم موسكو بتكثيف الهجمات.</description>
+      <category>حول العالم</category>
+      <pubDate>Wed, 30 Dec 2026 09:42:01 +0200</pubDate>
+    </item>
     <item>
       <title>الكويت ترحب باستيفاء نصاب المصادقة على ميثاق المنظمة العالمية للمياه</title>
       <link>https://mansheet.github.io/articles/kuwait-global-water-organization-charter-29-dec-2026.html</link>
@@ -160,14 +168,6 @@
       <description>عبدالرحمن أحمد «فله»: موهبة كرة قدم من مركز القناطر الخيرية بمحافظة القليوبية، مواليد 2001، يجيد اللعب بقدمه اليسرى في مركز الظهير الأيسر والجناح الأيمن ويحلم بالوصول للملاعب الكبيرة.</description>
       <category>محافظات</category>
       <pubDate>Sat, 26 Dec 2026 15:39:28 +0200</pubDate>
-    </item>
-    <item>
-      <title>السعودية: وزير الدفاع يبحث مع نظيره الصيني تعزيز التعاون العسكري في بكين</title>
-      <link>https://mansheet.github.io/articles/saudi-china-defense-talks-beijing.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/saudi-china-defense-talks-beijing.html</guid>
-      <description>وزير الدفاع السعودي الأمير خالد بن سلمان بحث مع وزير الدفاع الصيني الفريق أول دونغ جون في بكين تعزيز مسارات التعاون العسكري والدفاعي بين البلدين.</description>
-      <category>حول العالم</category>
-      <pubDate>Fri, 25 Dec 2026 10:01:00 +0200</pubDate>
     </item>
   </channel>
 </rss>
