@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>منصة عربية متابعة للخليج والعالم: أخبار سياسية واقتصادية بمصادرها الرسمية، مع بروفايلات وقصص من مصر.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:48:35 +0200</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 09:49:42 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>التحالف: الدفاع الجوي يعترض ويدمّر صاروخًا باليستيًا أطلقته ميليشيا الحوثي باتجاه منطقة الرياض</title>
+      <link>https://mansheet.github.io/articles/mansheet-riyadh-missile-intercepted-31-dec-2026.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/mansheet-riyadh-missile-intercepted-31-dec-2026.html</guid>
+      <description>المتحدث باسم قوات التحالف اللواء تركي المالكي أعلن الاعتراض والدمار، بحسب وكالة الأنباء السعودية.</description>
+      <category>حول العالم</category>
+      <pubDate>Thu, 31 Dec 2026 09:49:42 +0200</pubDate>
+    </item>
     <item>
       <title>مصرع 23 شخصًا وإصابة 25 في انقلاب حافلة سياحية على طريق أرضروم–أرتفين شرقي تركيا</title>
       <link>https://mansheet.github.io/articles/mansheet-turkiye-bus-crash-erzurum-31-dec-2026.html</link>
@@ -160,14 +168,6 @@
       <description>الدفاع المدني السعودي أعلن وفاة امرأتين وإصابة 24 شخصاً جراء سقوط شظايا اعتراض صاروخ كروز أطلقته ميليشيا الحوثي باتجاه الرياض، مع أضرار مادية محدودة.</description>
       <category>حول العالم</category>
       <pubDate>Sun, 27 Dec 2026 09:40:12 +0200</pubDate>
-    </item>
-    <item>
-      <title>الكويت تدين «بأشد العبارات» هجمات مسيّرات أُطلقت من أراضي العراق</title>
-      <link>https://mansheet.github.io/articles/kuwait-condemns-drone-attacks-from-iraq.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/kuwait-condemns-drone-attacks-from-iraq.html</guid>
-      <description>الخارجية الكويتية أدانت بأشد العبارات هجمات مسيّرات أطلقتها فصائل وميليشيات من الأراضي العراقية، واعتبرتها انتهاكاً صارخاً لسيادتها ومخالفة للميثاق ومجلس الأمن، وطالبت بغداد بمنع استخدام أراضيها.</description>
-      <category>حول العالم</category>
-      <pubDate>Sun, 27 Dec 2026 09:27:12 +0200</pubDate>
     </item>
   </channel>
 </rss>
