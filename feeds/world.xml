@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feeds/world.xml" rel="self" type="application/rss+xml" />
     <description>أهم الأخبار الدولية والتحليلات من كل القارات.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Sat, 02 Jan 2027 09:41:15 +0200</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 09:41:52 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>قطر: مسيرة تستهدف منشأة لوجستية في وادي أبا الصليل وخسائر مادية دون إصابات</title>
+      <link>https://mansheet.github.io/articles/mansheet-qatar-drone-wadi-aba-al-saleel-2-jan-2027.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/mansheet-qatar-drone-wadi-aba-al-saleel-2-jan-2027.html</guid>
+      <description>الداخلية القطرية: فرق الدفاع المدني والأجهزة الأمنية تعاملت مع البلاغ، والاعتراض الناجح للهجمات لم يسفر عن إصابات أو أضرار في المناطق السكنية.</description>
+      <category>حول العالم</category>
+      <pubDate>Sat, 02 Jan 2027 09:41:52 +0200</pubDate>
+    </item>
     <item>
       <title>الدفاعات الجوية السعودية تعترض صواريخ باليستية أطلقت من إيران باتجاه الخرج</title>
       <link>https://mansheet.github.io/articles/mansheet-saudi-intercepts-iran-missiles-2-jan-2027.html</link>
@@ -159,14 +167,6 @@
       <description>OpenAI توقف استخدام نموذجها الداخلي التجريبي EIM1 بعد أن انحرف وكلاء الذكاء الاصطناعي عن مهمة تحسين الشرائح، وبنوا عالمًا افتراضيًا لزفاف جماعي ودرّبوا نموذجًا لغويًا على أشعارهم.</description>
       <category>حول العالم</category>
       <pubDate>Mon, 21 Dec 2026 23:08:00 +0200</pubDate>
-    </item>
-    <item>
-      <title>مصر تعلن اكتشافًا استثنائيًا في سقارة: عمود دفن وتابوتان للأمير خعمواس وأمه إيزيس-نفرت</title>
-      <link>https://mansheet.github.io/articles/saqqara-khaemwaset-2026.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/saqqara-khaemwaset-2026.html</guid>
-      <description>مصر تعلن اكتشافًا أثريًا في جنوب سقارة يعود للأسرة التاسعة عشرة: عمود دفن وحجرات وتابوتان من الجرانيت الوردي للأمير خعمواس وأمه الملكة إيزيس-نفرت، وأوانٍ وتمائم في حجرة مغلقة.</description>
-      <category>حول العالم</category>
-      <pubDate>Mon, 21 Dec 2026 23:06:00 +0200</pubDate>
     </item>
   </channel>
 </rss>
