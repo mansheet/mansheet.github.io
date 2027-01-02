@@ -6,8 +6,16 @@
     <atom:link href="https://mansheet.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>منصة عربية متابعة للخليج والعالم: أخبار سياسية واقتصادية بمصادرها الرسمية، مع بروفايلات وقصص من مصر.</description>
     <language>ar-eg</language>
-    <lastBuildDate>Fri, 01 Jan 2027 09:57:10 +0200</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 09:41:15 +0200</lastBuildDate>
     <generator>mansheet</generator>
+    <item>
+      <title>الدفاعات الجوية السعودية تعترض صواريخ باليستية أطلقت من إيران باتجاه الخرج</title>
+      <link>https://mansheet.github.io/articles/mansheet-saudi-intercepts-iran-missiles-2-jan-2027.html</link>
+      <guid isPermaLink="true">https://mansheet.github.io/articles/mansheet-saudi-intercepts-iran-missiles-2-jan-2027.html</guid>
+      <description>وزارة الدفاع: اعتراض وتدمير ٥ صواريخ فجر السبت، وبيان لاحق بصاروخين آخرين، واللواء تركي المالكي يصف الاعتداء بأنه انتهاك صارخ للقانون الدولي ويؤكد حق الرد.</description>
+      <category>حول العالم</category>
+      <pubDate>Sat, 02 Jan 2027 09:41:15 +0200</pubDate>
+    </item>
     <item>
       <title>هجوم على ناقلة نفط قرب مضيف هرمز.. وفقدان بحارين هنديين</title>
       <link>https://mansheet.github.io/articles/mansheet-hormuz-tanker-attack-1-jan-2027.html</link>
@@ -161,14 +169,6 @@
       <description>70 دقيقة ألعاب نارية في الوثبة و42 عرضًا في دبي و7 آلاف طائرة مسيّرة، وفق وكالة أنباء الإمارات.</description>
       <category>أخبار مصر</category>
       <pubDate>Mon, 28 Dec 2026 09:47:33 +0200</pubDate>
-    </item>
-    <item>
-      <title>التحالف: اعتراض وتدمير طائرتين مسيّرتين أطلقتهما الميليشيا الحوثية باتجاه غرب المملكة</title>
-      <link>https://mansheet.github.io/articles/saudi-coalition-intercepts-drones-west-kingdom-27-dec-2026.html</link>
-      <guid isPermaLink="true">https://mansheet.github.io/articles/saudi-coalition-intercepts-drones-west-kingdom-27-dec-2026.html</guid>
-      <description>المتحدث باسم قوات التحالف اللواء الركن تركي المالكي أعلن اعتراض وتدمير طائرتين مسيّرتين باتجاه غرب السعودية.</description>
-      <category>أخبار مصر</category>
-      <pubDate>Mon, 28 Dec 2026 09:43:15 +0200</pubDate>
     </item>
   </channel>
 </rss>
